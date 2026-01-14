@@ -1,0 +1,50 @@
+<div class="container">
+
+  <div class="left">
+    <div class="overlay">
+      <div class="logo">
+        <span class="x">X</span>oriant
+      </div>
+
+      <div class="tagline">Imagination Realized</div>
+
+      <div class="powered">
+        RMS – Reserve My Seat<br />
+        Powered by Xoriant
+      </div>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="login-box">
+
+      <div class="top-logo">
+        <span class="x">X</span>oriant
+        <div class="small">Imagination Realized</div>
+      </div>
+
+      <p class="subtitle">Sign in to book your seat</p>
+
+    <input type="text"
+       placeholder="Email or Phone"
+       [(ngModel)]="username"
+       name="username">
+
+<input type="password"
+       placeholder="Password"
+       [(ngModel)]="password"
+       name="password">
+
+<button type="button" (click)="login()">Sign In</button>
+
+      <p class="forgot">
+        Forgot Password?
+        <a href="#">Click here</a> to reset your password
+      </p>
+
+      <div class="footer">© 2025 RMS | Powered by Xoriant</div>
+
+    </div>
+  </div>
+
+</div>
