@@ -1,0 +1,26 @@
+.booking-container { min-height: 100vh; background: #f8f9fa; padding: 2rem; }
+.booking-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
+.back-btn { background: #6c757d; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; }
+.booking-header h1 { font-size: 28px; color: #333; margin: 0; }
+
+.booking-content { max-width: 800px; margin: 0 auto; background: white; border-radius: 16px; padding: 2rem; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+
+.movie-info { display: flex; gap: 2rem; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid #eee; }
+.movie-poster { width: 200px; height: 300px; object-fit: cover; border-radius: 12px; }
+.movie-details h2 { font-size: 32px; color: #2c3e50; margin-bottom: 0.5rem; }
+.duration { font-size: 18px; color: #7f8c8d; margin-bottom: 0.5rem; }
+.genre { font-size: 16px; color: #0078d4; font-weight: 500; }
+
+.form-group { margin-bottom: 1.5rem; }
+.form-group label { display: block; font-weight: 600; color: #333; margin-bottom: 0.5rem; font-size: 14px; }
+.form-control { width: 100%; padding: 1rem; border: 2px solid #e9ecef; border-radius: 8px; font-size: 16px; transition: border-color 0.3s; }
+.form-control:focus { outline: none; border-color: #0078d4; box-shadow: 0 0 0 3px rgba(0,120,212,0.1); }
+
+.continue-btn { 
+  width: 100%; background: linear-gradient(45deg, #0078d4, #005a9e); 
+  color: white; border: none; padding: 1.25rem; border-radius: 12px; 
+  font-size: 18px; font-weight: 600; cursor: pointer; margin-top: 1rem;
+  transition: all 0.3s; 
+}
+.continue-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,120,212,0.4); }
+.continue-btn:disabled { background: #ccc; cursor: not-allowed; }
