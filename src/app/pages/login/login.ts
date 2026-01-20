@@ -23,7 +23,7 @@ export class Login {
     this.error = '';
     
     setTimeout(() => {
-      if (this.username === 'test@test.com' && this.password === 'password') {
+      if (this.username === '' && this.password === '') {
         localStorage.setItem('token', 'jwt-fake-token');
         localStorage.setItem('user', JSON.stringify({name: 'Guruprasad'}));
         this.router.navigate(['/dashboard']);
