@@ -37,13 +37,17 @@ export class Dashboard implements OnInit, OnDestroy {
   constructor(private router: Router, @Inject(PLATFORM_ID) private platformId: Object) {}
  
   ngOnInit() {
-    if (isPlatformBrowser(this.platformId)) {
-      const userData = localStorage.getItem('user');
-      if (userData) this.user = JSON.parse(userData);
+  if (isPlatformBrowser(this.platformId)) {
+    const userData = localStorage.getItem('user');
+    if (userData) {
+      this.user = JSON.parse(userData);
+    } else {
+      this.router.navigate(['/login']);  // ✅ Protect dashboard
     }
-    this.loadMovies();
-    this.startAutoSlide();
   }
+  this.loadMovies();
+  this.startAutoSlide();
+}
  
   ngOnDestroy() {
     if (this.slideInterval) {
