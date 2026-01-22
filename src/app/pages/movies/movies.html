@@ -1,0 +1,72 @@
+<div class="movies-wrapper">
+
+  <h4 class="mb-4 fw-bold">Now Showing</h4>
+
+  <div *ngIf="loading" class="text-center">
+    <div class="spinner-border text-danger"></div>
+  </div>
+
+  <div class="movie-grid" *ngIf="!loading">
+
+    <div class="movie-card" *ngFor="let movie of movies">
+
+      <img
+        class="movie-poster"
+        [src]="movie.posterUrl"
+        alt="{{ movie.title }}"
+      />
+
+      <div class="movie-info">
+        <h3 class="movie-title">{{ movie.title }}</h3>
+        <p class="movie-language">{{ movie.language }}</p>
+      </div>
+
+    </div>
+
+  </div>
+  <footer class="dashboard-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="brand-text">Xoriant RMS</div>
+        <p> Movie ticket booking platform. Book tickets to the latest movies playing near you.</p>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-column">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Contact Us</a></li>
+
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#">Movies</a></li>
+            <li><a href="#">Theaters</a></li>
+            <li><a href="#">Offers</a></li>
+            <li><a href="#">Events</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Refund Policy</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; {{currentYear}} Xoriant RMS. All Rights Reserved | Terms of Use | Privacy Policy</p>
+
+    </div>
+  </footer>
+
+
+</div>
