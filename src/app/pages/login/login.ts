@@ -17,13 +17,12 @@
     error = '';
 
     constructor(private auth: AuthService, private router: Router) {}
-
     login() {
       console.log('LOGIN CLICKED', this.username, this.password);
       this.auth.login(this.username, this.password).subscribe({
         next: (user: any) => {
           localStorage.setItem('user', JSON.stringify(user));
-          this.router.navigate(['/dashboard']);
+          this.router.navigate(['/dashboard-home']);
         },
         error: () => {
           this.error = 'Invalid Email or Password';

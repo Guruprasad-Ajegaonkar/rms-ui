@@ -142,5 +142,7 @@ filteredCities() {
     city.toLowerCase().includes(this.citySearch.toLowerCase())
   );
 }
- 
+ navigateToHome() {
+  this.router.navigate(['/dashboard-home']);  // ✅ Go to navbar page
+}
 }
