@@ -1,50 +1,85 @@
-<div class="container">
+<div class="container-fluid vh-100 login-wrapper">
+  <div class="row h-100">
 
-  <div class="left">
-    <div class="overlay">
-      <div class="logo">
-        <span class="x">X</span>oriant
+    <!-- LEFT PANEL -->
+    <div class="col-lg-7 d-none d-lg-flex left-panel">
+      <div class="left-content">
+        <div class="brand">
+          <span class="x">X</span>oriant
+        </div>
+        <div class="tagline">Imagination Realized</div>
+
+        <div class="rms-text mt-4">
+          RMS – Reserve My Seat
+        </div>
+        <div class="powered">
+          Powered by Xoriant
+        </div>
       </div>
+    </div>
 
-      <div class="tagline">Imagination Realized</div>
+    <!-- RIGHT LOGIN PANEL -->
+    <div class="col-lg-5 col-md-12 d-flex align-items-center justify-content-center">
+      <div class="card login-card shadow-lg">
 
-      <div class="powered">
-        RMS – Reserve My Seat<br />
-        Powered by Xoriant
+        <div class="card-body p-4">
+          <div class="text-center mb-3">
+            <div class="top-logo">
+              <span class="x">X</span>oriant
+            </div>
+            <small class="text-muted">Imagination Realized</small>
+          </div>
+
+          <p class="text-center subtitle">
+            Sign in to book your seat
+          </p>
+
+          <input
+            type="text"
+            class="form-control mb-3"
+            placeholder="Email or Phone"
+            [(ngModel)]="username"
+          />
+
+          <input
+            type="password"
+            class="form-control mb-3"
+            placeholder="Password"
+            [(ngModel)]="password"
+          />
+
+          <button
+            class="btn btn-primary w-100 login-btn"
+            (click)="login()"
+          >
+            Sign In
+          </button>
+
+          <p class="forgot text-center mt-3">
+            Forgot Password?
+            <a href="#">Click here</a> to reset your password
+          </p>
+
+          <div class="text-center footer-text">
+            © 2025 RMS | Powered by Xoriant
+          </div>
+        </div>
+
       </div>
     </div>
   </div>
 
-  <div class="right">
-    <div class="login-box">
-
-      <div class="top-logo">
-        <span class="x">X</span>oriant
-        <div class="small">Imagination Realized</div>
+  <!-- GLOBAL FOOTER -->
+  <footer class="app-footer">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-md-start text-center">
+          © 2025 RMS – Reserve My Seat
+        </div>
+        <div class="col-md-6 text-md-end text-center">
+          <strong><span class="x">X</span>oriant</strong> | Imagination Realized
+        </div>
       </div>
-
-      <p class="subtitle">Sign in to book your seat</p>
-
-    <input type="text"
-       placeholder="Email or Phone"
-       [(ngModel)]="username"
-       name="username">
-
-<input type="password"
-       placeholder="Password"
-       [(ngModel)]="password"
-       name="password">
-
-<button type="button" (click)="login()">Sign In</button>
-
-      <p class="forgot">
-        Forgot Password?
-        <a href="#">Click here</a> to reset your password
-      </p>
-
-      <div class="footer">© 2025 RMS | Powered by Xoriant</div>
-
     </div>
-  </div>
-
+  </footer>
 </div>
