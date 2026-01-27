@@ -1,86 +1,34 @@
-  <div class="dashboard-container">
-    <!-- HEADER & CONTENT (SAME AS BEFORE) -->
-    <header class="dashboard-header">
-  
-    <!-- LEFT: LOGO + BRAND -->
-    <div class="logo-section">
-      <img src="assets/images/MicrosoftTeams-image.png"
-          alt="RMS logo"
-          class="main-logo" />
-      <div class="brand-text">Xoriant RMS</div>
-    </div>
-  
-    <!-- NAV -->
-    <div class="nav-row">
-      <button class="nav-btn active">🏠 Home</button>
-      <!-- <button class="nav-btn">🎬 Movies</button> -->
-         <button
-  class="nav-btn"
-  routerLink="/movies"
-  routerLinkActive="active"
->
-  🎬 Movies
-</button>
-    </div>
-  
-  
-    <!-- 📍 LOCATION -->
-    <div class="city-selector">
-      <button class="city-btn" (click)="toggleCityPopup()">
-        <span>📍</span>
-        <span>{{ selectedCity }}</span>
-        <span class="arrow">▾</span>
-      </button>
-  
-      <!-- CITY POPUP -->
-      <div class="city-popup" *ngIf="showCityPopup">
-        <div class="popup-header">
-          <span>Select City</span>
-          <span class="close" (click)="toggleCityPopup()">✕</span>
-        </div>
-  
-        <input
-          type="text"
-          placeholder="Search your city"
-          [(ngModel)]="citySearch"
-          class="city-search"
-        />
-  
-        <div class="city-grid">
-          <div
-            class="city-item"
-            *ngFor="let city of filteredCities()"
-            (click)="selectCity(city)">
-            {{ city }}
-          </div>
-        </div>
-      </div>
-    </div>
-  
-    <!-- SEARCH -->
-    <input
-      type="text"
-      [(ngModel)]="searchTerm"
-      (input)="onSearch()"
-      placeholder="Search movies..."
-      class="search-input"
-    />
-  
-    <!-- LOGOUT -->
-    <button class="logout-btn" (click)="logout()">Logout</button>
-  
-  </header>
-  
-  <router-outlet></router-outlet>
-  <!-- CITY OVERLAY -->
-  <div class="city-overlay" *ngIf="showCityPopup">
-  
-    <div class="city-modal">
-  
-      <!-- HEADER -->
-      <div class="city-modal-header">
-        <span>Select Your City</span>
-        <span class="close-btn" (click)="toggleCityPopup()">✕</span>
+<div class="dashboard-container">
+  <!-- HEADER & CONTENT (SAME AS BEFORE) -->
+  <header class="dashboard-header">
+ 
+  <!-- LEFT: LOGO + BRAND -->
+  <div class="logo-section">
+    <img src="assets/images/MicrosoftTeams-image.png"
+         alt="RMS logo"
+         class="main-logo" />
+    <div class="brand-text">Xoriant RMS</div>
+  </div>
+ 
+  <!-- NAV -->
+  <div class="nav-row">
+  <button class="nav-btn" (click)="navigateToHome()">🏠 Home</button>     <!-- ✅ Home → dashboard-home -->
+  <button class="nav-btn active">🎬 Movies</button>
+</div>
+ 
+  <!-- 📍 LOCATION -->
+  <div class="city-selector">
+    <button class="city-btn" (click)="toggleCityPopup()">
+      <span>📍</span>
+      <span>{{ selectedCity }}</span>
+      <span class="arrow">▾</span>
+    </button>
+ 
+    <!-- CITY POPUP -->
+    <div class="city-popup" *ngIf="showCityPopup">
+      <div class="popup-header">
+        <span>Select City</span>
+        <span class="close" (click)="toggleCityPopup()">✕</span>
       </div>
   
       <!-- SEARCH -->
