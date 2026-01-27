@@ -30,199 +30,156 @@
         <span>Select City</span>
         <span class="close" (click)="toggleCityPopup()">✕</span>
       </div>
- 
+  
+      <!-- SEARCH -->
       <input
         type="text"
-        placeholder="Search your city"
         [(ngModel)]="citySearch"
+        placeholder="Search for your city"
         class="city-search"
       />
- 
+  
+      <!-- DETECT -->
+      <!-- <div class="detect-location">📍 Detect my location</div> -->
+  
+      <!-- POPULAR -->
+      <h4 class="popular-title">Popular Cities</h4>
+  
       <div class="city-grid">
         <div
-          class="city-item"
+          class="city-card"
           *ngFor="let city of filteredCities()"
           (click)="selectCity(city)">
-          {{ city }}
+          <div class="city-icon">🏙️</div>
+          <div class="city-name">{{ city }}</div>
         </div>
       </div>
+  
+      <!-- <div class="view-all">View All Cities</div> -->
+  
     </div>
+  
   </div>
- 
-  <!-- SEARCH -->
-  <input
-    type="text"
-    [(ngModel)]="searchTerm"
-    (input)="onSearch()"
-    placeholder="Search movies..."
-    class="search-input"
-  />
- 
-  <!-- LOGOUT -->
-  <button class="logout-btn" (click)="logout()">Logout</button>
- 
-</header>
- 
-<!-- CITY OVERLAY -->
-<div class="city-overlay" *ngIf="showCityPopup">
- 
-  <div class="city-modal">
- 
-    <!-- HEADER -->
-    <div class="city-modal-header">
-      <span>Select Your City</span>
-      <span class="close-btn" (click)="toggleCityPopup()">✕</span>
-    </div>
- 
-    <!-- SEARCH -->
-    <input
-      type="text"
-      [(ngModel)]="citySearch"
-      placeholder="Search for your city"
-      class="city-search"
-    />
- 
-    <!-- DETECT -->
-     <!-- <div class="detect-location">📍 Detect my location</div> -->
- 
-    <!-- POPULAR -->
-    <h4 class="popular-title">Popular Cities</h4>
- 
-    <div class="city-grid">
-      <div
-        class="city-card"
-        *ngFor="let city of filteredCities()"
-        (click)="selectCity(city)">
-        <div class="city-icon">🏙️</div>
-        <div class="city-name">{{ city }}</div>
+  
+  
+    <!-- DYNAMIC HORIZONTAL SLIDESHOW -->
+    <section class="featured-slider-section">
+      <div class="slider-container">
+        <div class="slider-wrapper">
+          <div class="slider-track" [style.transform]="'translateX(-' + currentSlide * 20 + '%)'">
+            <div *ngFor="let movie of featuredMovies; let i = index" class="slider-slide">
+              <img [src]="movie.image" [alt]="movie.title" class="slide-image">
+              <div class="slide-overlay">
+                <h3>{{movie.title}}</h3>
+                <div class="slide-rating">{{movie.rating}}/10</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-dots">
+          <span *ngFor="let movie of featuredMovies; let i = index"
+                class="dot"
+                [class.active]="i === currentSlide"
+                (click)="currentSlide = i"></span>
+        </div>
       </div>
-    </div>
- 
-    <!-- <div class="view-all">View All Cities</div> -->
- 
-  </div>
- 
-</div>
- 
- 
-  <!-- DYNAMIC HORIZONTAL SLIDESHOW -->
-  <section class="featured-slider-section">
-    <div class="slider-container">
-      <div class="slider-wrapper">
-        <div class="slider-track" [style.transform]="'translateX(-' + currentSlide * 20 + '%)'">
-          <div *ngFor="let movie of featuredMovies; let i = index" class="slider-slide">
-            <img [src]="movie.image" [alt]="movie.title" class="slide-image">
-            <div class="slide-overlay">
-              <h3>{{movie.title}}</h3>
-              <div class="slide-rating">{{movie.rating}}/10</div>
+    </section>
+  
+    <!-- NOW SHOWING MOVIES -->
+    <section class="movies-section">
+      <div class="section-header">
+        <h2>Now Showing</h2>
+        <span class="movie-count">{{filteredMovies.length}} movies</span>
+      </div>
+      <div class="movies-grid">
+        <div class="movie-card" *ngFor="let movie of filteredMovies" (click)="selectMovie(movie)">
+          <div class="movie-image">
+            <img [src]="movie.image" [alt]="movie.title">
+            <div class="rating-badge">{{movie.rating}}/10</div>
+          </div>
+          <div class="movie-content">
+            <h3>{{movie.title}}</h3>
+            <div class="movie-genre">
+              <span *ngFor="let genre of movie.genre">{{genre}}</span>
+            </div>
+            <div class="movie-meta">
+              <span>{{movie.duration}}</span>
+              <span>{{movie.showtimes[0] || ''}}</span>
             </div>
           </div>
         </div>
       </div>
-      <div class="slide-dots">
-        <span *ngFor="let movie of featuredMovies; let i = index"
-              class="dot"
-              [class.active]="i === currentSlide"
-              (click)="currentSlide = i"></span>
+    </section>
+  
+    <!-- UPCOMING MOVIES -->
+    <section class="movies-section upcoming-section">
+      <div class="section-header">
+        <h2>Upcoming Movies</h2>
+        <span class="movie-count">{{upcomingMovies.length}} movies</span>
       </div>
-    </div>
-  </section>
- 
-  <!-- NOW SHOWING MOVIES -->
-  <section class="movies-section">
-    <div class="section-header">
-      <h2>Now Showing</h2>
-      <span class="movie-count">{{filteredMovies.length}} movies</span>
-    </div>
-    <div class="movies-grid">
-      <div class="movie-card" *ngFor="let movie of filteredMovies" (click)="selectMovie(movie)">
-        <div class="movie-image">
-          <img [src]="movie.image" [alt]="movie.title">
-          <div class="rating-badge">{{movie.rating}}/10</div>
-        </div>
-        <div class="movie-content">
-          <h3>{{movie.title}}</h3>
-          <div class="movie-genre">
-            <span *ngFor="let genre of movie.genre">{{genre}}</span>
+      <div class="movies-grid">
+        <div class="movie-card" *ngFor="let movie of upcomingMovies" (click)="selectMovie(movie)">
+          <div class="movie-image">
+            <img [src]="movie.image" [alt]="movie.title">
+            <div class="upcoming-badge">COMING SOON</div>
           </div>
-          <div class="movie-meta">
-            <span>{{movie.duration}}</span>
-            <span>{{movie.showtimes[0] || ''}}</span>
+          <div class="movie-content">
+            <h3>{{movie.title}}</h3>
+            <div class="movie-genre">
+              <span *ngFor="let genre of movie.genre">{{genre}}</span>
+            </div>
+            <div class="movie-meta">
+              <span>{{movie.duration}}</span>
+              <span>TBA</span>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
- 
-  <!-- UPCOMING MOVIES -->
-  <section class="movies-section upcoming-section">
-    <div class="section-header">
-      <h2>Upcoming Movies</h2>
-      <span class="movie-count">{{upcomingMovies.length}} movies</span>
-    </div>
-    <div class="movies-grid">
-      <div class="movie-card" *ngFor="let movie of upcomingMovies" (click)="selectMovie(movie)">
-        <div class="movie-image">
-          <img [src]="movie.image" [alt]="movie.title">
-          <div class="upcoming-badge">COMING SOON</div>
+    </section>
+  
+    <!-- SIMPLIFIED FOOTER -->
+  <footer class="dashboard-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="brand-text">Xoriant RMS</div>
+        <p> Movie ticket booking platform. Book tickets to the latest movies playing near you.</p>
+      </div>
+    
+      <div class="footer-links">
+        <div class="footer-column">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Contact Us</a></li>
+          
+          </ul>
         </div>
-        <div class="movie-content">
-          <h3>{{movie.title}}</h3>
-          <div class="movie-genre">
-            <span *ngFor="let genre of movie.genre">{{genre}}</span>
-          </div>
-          <div class="movie-meta">
-            <span>{{movie.duration}}</span>
-            <span>TBA</span>
-          </div>
+        <div class="footer-column">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#">Movies</a></li>
+            <li><a href="#">Theaters</a></li>
+            <li><a href="#">Offers</a></li>
+            <li><a href="#">Events</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Refund Policy</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
         </div>
       </div>
     </div>
-  </section>
- 
-  <!-- SIMPLIFIED FOOTER -->
-<footer class="dashboard-footer">
-  <div class="footer-top">
-    <div class="footer-brand">
-      <div class="brand-text">Xoriant RMS</div>
-      <p> Movie ticket booking platform. Book tickets to the latest movies playing near you.</p>
+  
+    <div class="footer-bottom">
+      <p>&copy; {{currentYear}} Xoriant RMS. All Rights Reserved | Terms of Use | Privacy Policy</p>
+    
     </div>
-   
-    <div class="footer-links">
-      <div class="footer-column">
-        <h4>Quick Links</h4>
-        <ul>
-          <li><a href="#">About Us</a></li>
-          <li><a href="#">Careers</a></li>
-          <li><a href="#">Contact Us</a></li>
-         
-        </ul>
-      </div>
-      <div class="footer-column">
-        <h4>Services</h4>
-        <ul>
-          <li><a href="#">Movies</a></li>
-          <li><a href="#">Theaters</a></li>
-          <li><a href="#">Offers</a></li>
-          <li><a href="#">Events</a></li>
-        </ul>
-      </div>
-      <div class="footer-column">
-        <h4>Support</h4>
-        <ul>
-          <li><a href="#">Help Center</a></li>
-          <li><a href="#">FAQ</a></li>
-          <li><a href="#">Refund Policy</a></li>
-          <li><a href="#">Privacy Policy</a></li>
-        </ul>
-      </div>
-    </div>
+  </footer>
+  
   </div>
- 
-  <div class="footer-bottom">
-    <p>&copy; {{currentYear}} Xoriant RMS. All Rights Reserved | Terms of Use | Privacy Policy</p>
-   
-  </div>
-</footer>
- 
-</div>
