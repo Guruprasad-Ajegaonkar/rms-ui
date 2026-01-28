@@ -1,65 +1,7 @@
-<div class="dashboard-container">
-  <!-- HEADER & CONTENT (SAME AS BEFORE) -->
-  <header class="dashboard-header">
- 
-  <!-- LEFT: LOGO + BRAND -->
-  <div class="logo-section">
-    <img src="assets/images/MicrosoftTeams-image.png"
-         alt="RMS logo"
-         class="main-logo" />
-    <div class="brand-text">Xoriant RMS</div>
-  </div>
- 
-  <!-- NAV -->
-  <div class="nav-row">
-  <button class="nav-btn" (click)="navigateToHome()">🏠 Home</button>     <!-- ✅ Home → dashboard-home -->
-  <button class="nav-btn active">🎬 Movies</button>
-</div>
- 
-  <!-- 📍 LOCATION -->
-  <div class="city-selector">
-    <button class="city-btn" (click)="toggleCityPopup()">
-      <span>📍</span>
-      <span>{{ selectedCity }}</span>
-      <span class="arrow">▾</span>
-    </button>
- 
-    <!-- CITY POPUP -->
-    <div class="city-popup" *ngIf="showCityPopup">
-      <div class="popup-header">
-        <span>Select City</span>
-        <span class="close" (click)="toggleCityPopup()">✕</span>
-      </div>
+  <div class="dashboard-container">
+    <!-- HEADER & CONTENT (SAME AS BEFORE) -->
   
-      <!-- SEARCH -->
-      <input
-        type="text"
-        [(ngModel)]="citySearch"
-        placeholder="Search for your city"
-        class="city-search"
-      />
   
-      <!-- DETECT -->
-      <!-- <div class="detect-location">📍 Detect my location</div> -->
-  
-      <!-- POPULAR -->
-      <h4 class="popular-title">Popular Cities</h4>
-  
-      <div class="city-grid">
-        <div
-          class="city-card"
-          *ngFor="let city of filteredCities()"
-          (click)="selectCity(city)">
-          <div class="city-icon">🏙️</div>
-          <div class="city-name">{{ city }}</div>
-        </div>
-      </div>
-  
-      <!-- <div class="view-all">View All Cities</div> -->
-  
-    </div>
-  
-  </div>
   
   
     <!-- DYNAMIC HORIZONTAL SLIDESHOW -->
