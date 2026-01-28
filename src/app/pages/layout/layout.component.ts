@@ -1,30 +1,26 @@
 import { Component, OnInit, Output, EventEmitter, Inject, PLATFORM_ID } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink, RouterModule, RouterOutlet } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
 
 @Component({
-  selector: 'app-dashboard-home',
+  selector: 'app-layout',
   standalone: true,
-  imports: [CommonModule, FormsModule],
-  templateUrl: './dashboard-home.component.html',
-  styleUrls: ['./dashboard-home.component.css']
+  imports: [CommonModule, FormsModule, RouterOutlet,RouterModule,RouterLink],
+  templateUrl: './layout.component.html',
+  styleUrls: ['./layout.component.css']
 })
-export class DashboardHomeComponent implements OnInit {
+export class LayoutComponent  implements OnInit {
   @Output() searchTermChange = new EventEmitter<string>();
 
   user: any = {};
+  
   selectedCity = '';
   showCityPopup = false;
   citySearch = '';
   searchTerm = '';
 
-  cities: string[] = [
-    'Mumbai', 'Delhi-NCR', 'Bengaluru', 'Hyderabad', 'Chennai', 
-    'Pune', 'Kolkata', 'Ahmedabad', 'Chandigarh', 'Kochi'
-  ];
-  filteredCities: string[] = [...this.cities];
 
   constructor(
     private router: Router, 
@@ -50,26 +46,27 @@ export class DashboardHomeComponent implements OnInit {
     this.router.navigate([`/${page}`]);
   }
 }
-
-  toggleCityPopup() {
-    this.showCityPopup = !this.showCityPopup;
-  }
-
-  selectCity(city: string) {
-    this.selectedCity = city;
-    if (isPlatformBrowser(this.platformId)) {
-      localStorage.setItem('selectedCity', city);
-    }
-    this.showCityPopup = false;
-    this.citySearch = '';
-    this.filteredCities = [...this.cities];
-  }
-
-  filterCities() {
-    this.filteredCities = this.cities.filter(city =>
-      city.toLowerCase().includes(this.citySearch.toLowerCase())
-    );
-  }
+ 
+cities: string[] = [
+  'Mumbai', 'Delhi-NCR', 'Bengaluru', 'Hyderabad',
+  'Chennai', 'Pune', 'Kolkata', 'Ahmedabad',
+  'Chandigarh', 'Kochi'
+];
+ 
+toggleCityPopup() {
+  this.showCityPopup = !this.showCityPopup;
+}
+ 
+selectCity(city: string) {
+  this.selectedCity = city;
+  this.showCityPopup = false;
+}
+ 
+filteredCities() {
+  return this.cities.filter(city =>
+    city.toLowerCase().includes(this.citySearch.toLowerCase())
+  );
+}
 
   onSearch(event: any) {
     this.searchTerm = event.target.value;
@@ -80,6 +77,6 @@ export class DashboardHomeComponent implements OnInit {
     if (isPlatformBrowser(this.platformId)) {
       localStorage.clear();
     }
-    this.router.navigate(['/login']);
+    this.router.navigate(['/layout/movies']);
   }
 }

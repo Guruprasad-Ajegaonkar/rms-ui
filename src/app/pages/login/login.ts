@@ -1,13 +1,13 @@
   import { Component } from '@angular/core';
   import { FormsModule } from '@angular/forms';
-  import { Router } from '@angular/router';
+  import { Router, RouterOutlet } from '@angular/router';
   import { AuthService } from '../../services/auth';
 
 
   @Component({
     selector: 'app-login',
     standalone: true,
-    imports: [FormsModule],
+    imports: [FormsModule, RouterOutlet],
     templateUrl: './login.html',
     styleUrls: ['./login.css'],
   })
@@ -23,7 +23,7 @@
       this.auth.login(this.username, this.password).subscribe({
         next: (user: any) => {
           localStorage.setItem('user', JSON.stringify(user));
-          this.router.navigate(['/dashboard-home']);
+          this.router.navigate(['/layout']);
         },
         error: () => {
           this.error = 'Invalid Email or Password';
