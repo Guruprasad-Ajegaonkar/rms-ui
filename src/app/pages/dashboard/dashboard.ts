@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject, PLATFORM_ID, OnDestroy } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterModule, RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { isPlatformBrowser } from '@angular/common';
@@ -17,7 +17,7 @@ interface Movie {
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterOutlet,RouterModule],
   templateUrl: './dashboard.html',
   styleUrls: ['./dashboard.css']
 })
@@ -37,13 +37,17 @@ export class Dashboard implements OnInit, OnDestroy {
   constructor(private router: Router, @Inject(PLATFORM_ID) private platformId: Object) {}
  
   ngOnInit() {
-    if (isPlatformBrowser(this.platformId)) {
-      const userData = localStorage.getItem('user');
-      if (userData) this.user = JSON.parse(userData);
+  if (isPlatformBrowser(this.platformId)) {
+    const userData = localStorage.getItem('user');
+    if (userData) {
+      this.user = JSON.parse(userData);
+    } else {
+      this.router.navigate(['/login']);  // ✅ Protect dashboard
     }
-    this.loadMovies();
-    this.startAutoSlide();
   }
+  this.loadMovies();
+  this.startAutoSlide();
+}
  
   ngOnDestroy() {
     if (this.slideInterval) {

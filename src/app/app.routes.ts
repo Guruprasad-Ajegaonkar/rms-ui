@@ -28,6 +28,15 @@ export const routes: Routes = [
       import(
         './pages/seat-selection/seat-selection-page/seat-selection-page.component'
       ).then(m => m.SeatSelectionPageComponent)
+  {
+  path: 'dashboard',
+  loadComponent: () =>
+    import('./pages/dashboard/dashboard').then(m => m.Dashboard)
+},
+ {
+    path: 'movies',
+    loadComponent: () =>
+      import('./pages/movies/movies.component').then(m => m.MoviesComponent)
   },
 
   {
