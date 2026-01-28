@@ -1,0 +1,69 @@
+.seat-grid-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 10px 8px 90px; /* bottom padding so summary doesn't overlap */
+}
+ 
+/* Section header */
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 6px;
+  opacity: 0.95;
+}
+ 
+.section-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+ 
+.section-price {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.75;
+}
+ 
+/* Rows */
+.section-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+ 
+.seat-row {
+  display: grid;
+  grid-template-columns: 30px 1fr 30px;
+  align-items: center;
+  gap: 8px;
+}
+ 
+.row-label {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.6;
+}
+ 
+.row-label.right {
+  opacity: 0.35;
+}
+ 
+.row-seats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex-wrap: nowrap;
+  padding: 6px 2px;
+  width: 100%;
+}
+ 
+/* aisle */
+.aisle-gap {
+  width: 18px;
+}
+ 
