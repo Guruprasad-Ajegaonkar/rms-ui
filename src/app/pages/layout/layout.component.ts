@@ -77,6 +77,6 @@ filteredCities() {
     if (isPlatformBrowser(this.platformId)) {
       localStorage.clear();
     }
-    this.router.navigate(['/layout/movies']);
+    this.router.navigate(['/login']);
   }
 }
