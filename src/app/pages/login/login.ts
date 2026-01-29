@@ -22,10 +22,17 @@
       console.log('LOGIN CLICKED', this.username, this.password);
       this.auth.login(this.username, this.password).subscribe({
         next: (user: any) => {
+          console.log('Login successful:', user);
           localStorage.setItem('user', JSON.stringify(user));
-          this.router.navigate(['/layout']);
+          this.error = '';
+          this.router.navigate(['/layout']).then(success => {
+            if (!success) {
+              console.error('Navigation failed');
+            }
+          });
         },
-        error: () => {
+        error: (err) => {
+          console.error('Login error:', err);
           this.error = 'Invalid Email or Password';
         }
       });
