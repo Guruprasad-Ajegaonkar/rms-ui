@@ -8,7 +8,7 @@
 
   <div class="movie-grid" *ngIf="!loading">
 
-    <div class="movie-card" *ngFor="let movie of movies">
+    <div class="movie-card" *ngFor="let movie of movies" (click)="selectMovie(movie)" style="cursor: pointer;">
 
       <img
         class="movie-poster"

@@ -1,0 +1,57 @@
+<div class="movie-details-container">
+  <header class="details-header">
+    <button class="back-btn" (click)="goBack()">← Back to Movies</button>
+  </header>
+
+  <!-- Loading -->
+   @if(loading) {
+    <div class="text-center">
+        <div class="spinner-border text-danger"></div>
+    </div>
+   }
+
+  @if (movie && !loading) {
+    <div class="movie-details-content">
+
+      <!-- Poster -->
+      <div class="movie-poster-section">
+        <img
+          [src]="movie.posterUrl"
+          [alt]="movie.title"
+          class="movie-poster"
+        />
+      </div>
+
+      <!-- Info -->
+      <div class="movie-info-section">
+        <h2>{{ movie.title }}</h2>
+
+        <div class="movie-meta">
+          <span class="duration">
+            ⏱️ {{ movie.durationInMinutes }} mins
+          </span>
+          <span class="language">
+            🎬 {{ movie.language }}
+          </span>
+        </div>
+
+        <p class="description">
+          {{ movie.description }}
+        </p>
+
+        <div class="release-date">
+          📅 Release Date: {{ movie.releaseDate }}
+        </div>
+
+        <button class="book-btn" (click)="bookTickets()">
+          Book Tickets
+        </button>
+      </div>
+
+    </div>
+  } @else {
+    <div class="not-found">
+      <p>Movie not found.</p>
+    </div>
+  }
+</div>

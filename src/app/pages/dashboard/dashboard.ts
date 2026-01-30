@@ -18,7 +18,7 @@ interface Movie {
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterOutlet,RouterModule],
+  imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './dashboard.html',
   styleUrls: ['./dashboard.css']
 })
@@ -130,9 +130,19 @@ export class Dashboard implements OnInit, OnDestroy {
     }
   }
  
-  selectMovie(movie: Movie) {
-    this.router.navigate(['/book', movie.id]);
+  selectMovie(movie: any) {
+  console.log('Clicked movie:', movie);
+
+  const movieId = movie.movieId ?? movie.id;
+
+  if (!movieId) {
+    console.error('Movie ID missing!', movie);
+    return;
   }
+
+  this.router.navigate(['/layout/movie-details', movieId]);
+}
+
  
   logout() {
     if (isPlatformBrowser(this.platformId)) {
