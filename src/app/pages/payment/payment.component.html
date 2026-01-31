@@ -1,0 +1,96 @@
+<div class="pay-page">
+ 
+  <!-- Header -->
+  <div class="pay-header">
+    <button class="back" (click)="onBack()">←</button>
+ 
+    <div class="header-title">
+      <div class="h1">Payment</div>
+      <div class="h2">Secure checkout</div>
+    </div>
+ 
+    <div class="timer-box" [class.danger]="timeLeftSec <= 60">
+      <div class="timer-label">Time left</div>
+      <div class="timer-value">{{ timeText }}</div>
+    </div>
+  </div>
+ 
+  <!-- Movie / Show Card -->
+  <div class="card movie-card">
+    <div class="movie-left">
+      <div class="poster">
+        🎬
+      </div>
+ 
+      <div class="movie-info">
+        <div class="movie-name">{{ showInfo.movieName }}</div>
+        <div class="movie-meta">{{ showInfo.theatre }}</div>
+        <div class="movie-meta">{{ showInfo.showTime }}</div>
+ 
+        <div class="chips">
+          <span class="chip">M-Ticket</span>
+          <span class="chip ghost">Cancellation not available</span>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- Seats + Amount -->
+  <div class="card">
+    <div class="section-title">Booking Summary</div>
+ 
+    <div class="row">
+      <div class="label">Seats</div>
+      <div class="value seat-pill">{{ seatLabels }}</div>
+    </div>
+ 
+    <div class="divider"></div>
+ 
+    <!-- Breakdown -->
+    <div class="row small">
+      <div class="label">Tickets</div>
+      <div class="value">₹{{ totalAmount }}</div>
+    </div>
+ 
+    <div class="row small">
+      <div class="label">Convenience fee</div>
+      <div class="value">₹{{ 30 }}</div>
+    </div>
+ 
+    <div class="row small">
+      <div class="label">GST</div>
+      <div class="value">₹{{ 5 }}</div>
+    </div>
+ 
+    <div class="divider"></div>
+ 
+    <div class="row total">
+      <div class="label">Total Payable</div>
+      <div class="value big">₹{{ totalAmount + 35 }}</div>
+    </div>
+  </div>
+ 
+  <!-- Offers -->
+  <div class="card offer-card">
+    <div class="offer-icon">🏷️</div>
+    <div class="offer-text">
+      <div class="offer-title">Offers</div>
+      <div class="offer-sub">Apply promo code on next step</div>
+    </div>
+    <div class="offer-action">Apply</div>
+  </div>
+ 
+  <!-- Sticky Pay Button -->
+  <div class="pay-footer">
+    <div class="footer-left">
+      <div class="footer-amt">₹{{ totalAmount + 35 }}</div>
+      <div class="footer-sub">incl. taxes</div>
+    </div>
+ 
+    <button class="pay-btn" (click)="onPayNow()">
+      Pay Now
+    </button>
+  </div>
+ 
+</div>
+ 

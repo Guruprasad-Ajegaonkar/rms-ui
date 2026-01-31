@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { seatSelectedGuard } from './pages/seat-selection/guards/seat-selected.guard';
 
 export const routes: Routes = [
   {
@@ -21,6 +22,11 @@ export const routes: Routes = [
         path: 'movies',
         loadComponent: () =>
           import('./pages/movies/movies.component').then(m => m.MoviesComponent)
+      },
+      {
+        path: 'movie-details/:id',
+        loadComponent: () =>
+          import('./pages/movie-details/movie-details').then(m => m.MovieDetails)
       },
       {
         path: 'book/:id',

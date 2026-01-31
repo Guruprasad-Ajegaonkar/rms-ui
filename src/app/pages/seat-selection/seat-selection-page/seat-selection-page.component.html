@@ -1,0 +1,20 @@
+<div class="seat-page">
+ 
+  <app-screen-indicator label="SCREEN THIS WAY"></app-screen-indicator>
+ 
+  <app-seat-legend></app-seat-legend>
+ 
+  <div class="main">
+    <app-seat-grid
+      [sections]="sections"
+      (selectedSeatsChange)="onSelectedSeatsChange($event)">
+    </app-seat-grid>
+  </div>
+ 
+  <app-seat-summary
+    [selectedSeats]="selectedSeats"
+    [totalAmount]="totalAmount"
+    (proceed)="onProceed()">
+  </app-seat-summary>
+ 
+</div>

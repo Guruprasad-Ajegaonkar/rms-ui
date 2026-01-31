@@ -6,6 +6,7 @@ import { Injectable } from '@angular/core';
 })
 export class MovieService {
   private apiUrl='http://localhost:9091/api/v1/movies/getAllMovies';
+  private movieByIdUrl='http://localhost:9091/api/v1/movies';
   constructor(private http:HttpClient){}
 
 
@@ -13,5 +14,7 @@ export class MovieService {
     return this.http.get<any>(this.apiUrl);
   }
 
-  
+  getMovieById(id: string) {
+    return this.http.get<any>(`${this.movieByIdUrl}/${id}`);
+  }
 }

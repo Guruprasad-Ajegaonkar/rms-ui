@@ -27,31 +27,55 @@
       </div>
     </section>
   
-    <!-- NOW SHOWING MOVIES -->
+    <!-- NOW SHOWING MOVIES --> 
+ 
     <section class="movies-section">
-      <div class="section-header">
-        <h2>Now Showing</h2>
-        <span class="movie-count">{{filteredMovies.length}} movies</span>
-      </div>
-      <div class="movies-grid">
-        <div class="movie-card" *ngFor="let movie of filteredMovies" (click)="selectMovie(movie)">
-          <div class="movie-image">
-            <img [src]="movie.image" [alt]="movie.title">
-            <div class="rating-badge">{{movie.rating}}/10</div>
-          </div>
-          <div class="movie-content">
-            <h3>{{movie.title}}</h3>
-            <div class="movie-genre">
-              <span *ngFor="let genre of movie.genre">{{genre}}</span>
-            </div>
-            <div class="movie-meta">
-              <span>{{movie.duration}}</span>
-              <span>{{movie.showtimes[0] || ''}}</span>
-            </div>
-          </div>
+  <div class="section-header">
+    <h2>Now Showing</h2>
+    <span class="movie-count">{{ movies.length }} movies</span>
+  </div>
+
+  <div *ngIf="loading" class="text-center">
+    <div class="spinner-border text-light"></div>
+  </div>
+
+  <div class="movies-grid" *ngIf="!loading">
+
+    <div
+      class="movie-card"
+      *ngFor="let movie of movies"
+      (click)="selectMovie(movie)"
+    >
+
+      <div class="movie-image">
+        <img
+          [src]="movie.posterUrl"
+          [alt]="movie.title"
+        />
+        <div class="rating-badge">
+          {{ movie.rating || 'N/A' }}/10
         </div>
       </div>
-    </section>
+
+      <div class="movie-content">
+        <h3 class="movie-title">{{ movie.title }}</h3>
+
+        <div class="movie-genre">
+          <span>{{ movie.language }}</span>
+        </div>
+
+        <div class="movie-meta">
+          <span>{{ movie.duration || '—' }}</span>
+          <span>{{ movie.releaseDate || '' }}</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
   
     <!-- UPCOMING MOVIES -->
     <section class="movies-section upcoming-section">
