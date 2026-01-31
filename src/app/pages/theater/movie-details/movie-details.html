@@ -1,0 +1,13 @@
+<div class="page">
+
+  <!-- Movie Info -->
+  <div class="movie-header">
+    <img [src]="movie.poster" />
+    <div>
+      <h1>{{ movie.name }}</h1>
+      <p>{{ movie.language }} • {{ movie.genre }} • {{ movie.duration }}</p>
+      <p class="desc">{{ movie.description }}</p>
+      <button (click)="bookTickets()">Book Tickets</button>
+    </div>
+  </div>
+</div>

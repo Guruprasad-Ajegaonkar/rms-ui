@@ -1,0 +1,65 @@
+<div class="buy-page">
+
+  <!-- Movie Header -->
+  <div class="movie-header">
+    <img [src]="movie.poster" alt="{{ movie.name }}" />
+
+    <div class="movie-info">
+      <h1>{{ movie.name }}</h1>
+      <div class="movie-meta">
+        {{ movie.language }} • {{ movie.genre }} • {{ movie.duration }}
+      </div>
+      <p class="desc">{{ movie.description }}</p>
+    </div>
+  </div>
+
+  <div class="section-divider">
+    <span>Available Theaters</span>
+  </div>
+
+  <!-- Loader -->
+  <div *ngIf="loading" class="loader-wrapper">
+    <div class="loader"></div>
+    <p>Loading theaters...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Theater List -->
+  <div *ngIf="!loading && theaters.length > 0" class="theater-list">
+
+    <div class="theater-card" *ngFor="let t of theaters">
+
+      <div class="theater-info">
+        <h3>{{ t.theaterName }}</h3>
+
+        <div class="theater-sub">
+          <span class="date">
+            {{ t.showDate | date:'EEE, dd MMM' }}
+          </span>
+          <span class="address">
+            {{ t.theaterAddress }}, {{ t.theaterCity }}
+          </span>
+        </div>
+      </div>
+
+      <div class="showtime">
+        <button (click)="bookTickets(t.showId)">
+          {{ t.startTime }}
+        </button>
+        <span class="cancel">Cancellation available</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Empty -->
+  <div *ngIf="!loading && theaters.length === 0" class="empty-state">
+    No theaters found in {{ city }}
+  </div>
+
+</div>

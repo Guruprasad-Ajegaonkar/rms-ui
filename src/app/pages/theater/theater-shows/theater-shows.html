@@ -1,0 +1,28 @@
+<div class="shows-page">
+
+  <!-- Theater Header -->
+  <div class="theater-header">
+    <h2>PVR Phoenix Marketcity</h2>
+    <p>Viman Nagar, Pune</p>
+  </div>
+
+  <!-- Movie List -->
+  <div class="movie-card" *ngFor="let movie of movies">
+
+    <div class="movie-info">
+      <h3>{{ movie.name }}</h3>
+      <span class="language">{{ movie.language }}</span>
+    </div>
+
+    <div class="show-times">
+      <button
+        class="show-time"
+        *ngFor="let time of movie.shows"
+      >
+        {{ time }}
+      </button>
+    </div>
+
+  </div>
+
+</div>

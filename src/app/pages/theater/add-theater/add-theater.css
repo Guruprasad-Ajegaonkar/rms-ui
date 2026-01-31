@@ -1,0 +1,108 @@
+/* Page container */
+.page {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 24px;
+  background: #f6fbf8;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Card */
+.card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  margin-bottom: 24px;
+}
+
+/* Headings */
+h2, h3 {
+  color: #1b5e20;
+  margin-bottom: 16px;
+}
+
+/* Inputs */
+input {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid #c8e6c9;
+  outline: none;
+  font-size: 14px;
+}
+
+input:focus {
+  border-color: #2e7d32;
+  box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.15);
+}
+
+/* Validation error */
+small {
+  color: #d32f2f;
+  font-size: 12px;
+}
+
+/* Screen card */
+.screen-card {
+  background: #f1f8f4;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 12px;
+  border-left: 4px solid #2e7d32;
+}
+
+/* Buttons */
+button {
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: #2e7d32;
+  color: #fff;
+}
+
+.btn-primary:disabled {
+  background: #9ccc9c;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.btn-danger {
+  background: #fdecea;
+  color: #c62828;
+}
+
+/* Button spacing */
+button + button {
+  margin-left: 10px;
+}
+
+/* Toast alerts */
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 14px 20px;
+  border-radius: 10px;
+  color: #fff;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+  animation: slideIn 0.3s ease;
+}
+
+.toast.success { background: #2e7d32; }
+.toast.error { background: #c62828; }
+
+@keyframes slideIn {
+  from { transform: translateX(120%); }
+  to { transform: translateX(0); }
+}

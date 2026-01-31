@@ -1,0 +1,63 @@
+<div class="page">
+
+  <!-- Toast -->
+  <div *ngIf="toastMessage" class="toast" [ngClass]="toastType">
+    {{ toastMessage }}
+  </div>
+
+  <div class="card">
+    <h2>Add Theater</h2>
+
+    <form [formGroup]="theaterForm" (ngSubmit)="submit()">
+
+      <!-- Theater Info -->
+      <div class="section">
+        <input formControlName="name" placeholder="Theater Name" />
+        <small *ngIf="theaterForm.get('name')?.touched && theaterForm.get('name')?.invalid">
+          Theater name is required
+        </small>
+
+        <input formControlName="city" placeholder="City" />
+        <small *ngIf="theaterForm.get('city')?.touched && theaterForm.get('city')?.invalid">
+          City is required
+        </small>
+
+        <input formControlName="address" placeholder="Address" />
+        <small *ngIf="theaterForm.get('address')?.touched && theaterForm.get('address')?.invalid">
+          Address is required
+        </small>
+      </div>
+
+      <!-- Screens -->
+      <h3>Screens</h3>
+
+      <div formArrayName="screens">
+        <div *ngFor="let screen of screens.controls; let i = index"
+             [formGroupName]="i"
+             class="screen-card">
+
+          <input formControlName="screenName" placeholder="Screen Name" />
+          <input type="number" formControlName="totalSeats" placeholder="Total Seats" />
+
+          <button type="button"
+                  class="btn-danger"
+                  (click)="removeScreen(i)"
+                  *ngIf="screens.length > 1">
+            Remove
+          </button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-secondary" (click)="addScreen()">
+        + Add Screen
+      </button>
+
+      <br /><br />
+
+      <button type="submit" class="btn-primary" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Saving...' : 'Save Theater' }}
+      </button>
+
+    </form>
+  </div>
+</div>
