@@ -5,9 +5,9 @@ import { Observable } from 'rxjs';
 @Injectable({ providedIn: 'root' })
 export class TheaterService {
 
-  private baseUrl = 'http://localhost:9090/api/v1/theaters';
-  private movieUrl = 'http://localhost:9090/api/v1/movies';
-  private showUrl = 'http://localhost:9090/api/v1/shows';
+  private baseUrl = 'http://localhost:9091/api/v1/theaters';
+  private movieUrl = 'http://localhost:9091/api/v1/movies';
+  private showUrl = 'http://localhost:9091/api/v1/shows';
 
   constructor(private http: HttpClient) {}
 
@@ -30,7 +30,11 @@ export class TheaterService {
 // /theaters?movieId=695e1f843059e21f0bdbebba&city=Pune
 
   // Get movie details by movieId
-  getMovieById(movieId: string): Observable<any> {
+  // getMovieById(movieId: string): Observable<any> {
+  //   return this.http.get<any>(`${this.movieUrl}/${movieId}`);
+  // }
+
+  getMovieById(movieId: string) {
     return this.http.get<any>(`${this.movieUrl}/${movieId}`);
   }
 }

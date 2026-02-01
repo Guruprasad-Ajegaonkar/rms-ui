@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { Screen } from './screen';
+import { ScreenService } from './screen';
 
 describe('Screen', () => {
-  let service: Screen;
+  let service: ScreenService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(Screen);
+    service = TestBed.inject(ScreenService);
   });
 
   it('should be created', () => {

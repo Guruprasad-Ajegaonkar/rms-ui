@@ -1,82 +1,89 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TheaterService } from '../../../services/theater';
 import { HttpClientModule } from '@angular/common/http';
 
 @Component({
   selector: 'app-buy-tickets',
   standalone: true,
-  imports: [CommonModule, HttpClientModule], 
+  imports: [CommonModule, HttpClientModule],
   templateUrl: './buy-tickets.html',
   styleUrls: ['./buy-tickets.css']
 })
 export class BuyTicketsComponent implements OnInit {
 
-  movie: any;
+  // Always initialized (no undefined)
+  movie: any = null;
   theaters: any[] = [];
-  city!: string;
-  date!: string;
-  movieId!: string
-  loading = true;
-  errorMessage = '';
-  selectedCity = 'Pune';
+
+  city: string = '';
+  movieId: string = '';
+
+  loading: boolean = true;
+  errorMessage: string = '';
 
   constructor(
     private theaterService: TheaterService,
-     private route: ActivatedRoute,
+    private router: Router,
+    private route: ActivatedRoute
   ) {}
 
   ngOnInit(): void {
-    this.city = this.route.snapshot.paramMap.get('city')!;
-    this.date = this.route.snapshot.paramMap.get('date')!;
-    // this.movieId = this.route.snapshot.paramMap.get('movieId')!;
-    this.movieId = '695e1f843059e21f0bdbebba';
 
-    // this.selectedCity = this.city;
-    
-    // TODO: fetch movie details from API if needed
-    this.movie = {
-      name: 'Krantijyoti Vidyalay Marathi Madhyam',
-      poster: 'https://c.saavncdn.com/475/Shala-Marathi-From-Krantijyoti-Vidyalay-Marathi-Madhyam-Marathi-2025-20251201181309-500x500.jpg',
-      language: 'Marathi',
-      genre: 'Drama',
-      duration: '2h 30m',
-      description: 'This is a sample movie description.'
-    };
+    // Get route params safely
+    this.city = this.route.snapshot.paramMap.get('city') ?? '';
+    this.movieId = this.route.snapshot.paramMap.get('movieId') ?? '';
 
-    // this.getMovieDetails();
+    if (!this.city || !this.movieId) {
+      this.handleError('Invalid booking URL');
+      return;
+    }
+
+    // Load data
+    this.loadMovie();
     this.loadTheaters();
   }
 
-  getMovieDetails() {
+  private loadMovie(): void {
     this.theaterService.getMovieById(this.movieId).subscribe({
-      next: (data) => {
-        console.log('Movie API Response:', data); // 👈 CHECK HERE
-        this.movie = data;
-      },
-      error: (err) => {
-        console.error('Movie API Error:', err);
-      }
-    });
-  }
+      next: (res: any) => {
+        this.movie = res?.data ?? res ?? null;
 
-
-  loadTheaters() {
-    this.loading = true;
-    this.theaterService.getTheatersByCityandMovie(this.selectedCity, this.movieId).subscribe({
-      next: (data: any[]) => {
-        this.theaters = data;
-        this.loading = false;
+        if (!this.movie) {
+          this.handleError('Movie not found');
+        }
       },
       error: () => {
-        this.errorMessage = 'Failed to load theaters';
-        this.loading = false;
+        this.handleError('Failed to load movie details');
       }
     });
   }
-  bookTickets(theaterId: string) {
-    console.log('Booking tickets for theater ID:', theaterId);
+
+  private loadTheaters(): void {
+    this.loading = true;
+
+    this.theaterService
+      .getTheatersByCityandMovie(this.city, this.movieId)
+      .subscribe({
+        next: (data: any[]) => {
+          this.theaters = data ?? [];
+          this.loading = false;
+        },
+        error: () => {
+          this.handleError('Failed to load theaters');
+        }
+      });
   }
 
+  goBack() {
+    this.router.navigate(['/layout/movies']);
+  }
+
+  private handleError(message: string): void {
+    this.errorMessage = message;
+    this.loading = false;
+    this.movie = null;
+    this.theaters = [];
+  }
 }
