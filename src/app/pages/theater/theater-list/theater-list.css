@@ -1,0 +1,113 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Page */
+.page-container {
+  max-width: 1240px;
+  margin: auto;
+  padding: 32px 16px;
+  font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  background-color: #f7fbf9;
+}
+
+/* Heading */
+h1 {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  color: #1b4332;
+}
+
+/* Grid for large data */
+.theatre-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+/* Card */
+.theatre-card {
+  background: #ffffff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #1f2937;
+  border: 1px solid #e1efe6;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* Hover */
+.theatre-card:hover {
+  transform: translateY(-3px);
+  border-color: #2d6a4f;
+  box-shadow: 0 8px 22px rgba(45, 106, 79, 0.18);
+}
+
+/* Theater Name */
+.theatre-card strong {
+  font-weight: 800;
+  color: #1b4332;
+}
+
+/* Address / City */
+.theatre-card span {
+  color: #333a48;
+  font-weight: 600;
+}
+
+/* Loader */
+.loader-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 0;
+}
+
+.loader {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 3px solid #d8f3dc;
+  border-top-color: #2d6a4f;
+  animation: spin 0.8s linear infinite;
+}
+
+.loader-text {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #40916c;
+}
+
+/* Empty State */
+.empty-state {
+  padding: 24px;
+  font-size: 14px;
+  color: #6b7280;
+  text-align: center;
+}
+
+/* Animation */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 22px;
+  }
+
+  .theatre-card {
+    padding: 10px 12px;
+    font-size: 13.5px;
+  }
+}

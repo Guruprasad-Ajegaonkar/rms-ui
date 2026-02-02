@@ -1,0 +1,123 @@
+<div class="buy-page">
+
+  <!-- ================= LOADING ================= -->
+  <div *ngIf="loading" class="loader-wrapper">
+    <div class="loader"></div>
+    <p>Loading booking details...</p>
+  </div>
+
+
+  <!-- ================= ERROR ================= -->
+  <div *ngIf="!loading && errorMessage" class="empty-state error">
+    <h2>Oops 😕</h2>
+    <p>{{ errorMessage }}</p>
+  </div>
+
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <ng-container *ngIf="!loading && !errorMessage && movie">
+
+    <!-- Movie Header -->
+    <div class="movie-header">
+
+      <img
+        [src]="movie.posterUrl || 'assets/no-poster.png'"
+        [alt]="movie.title || 'Movie Poster'"
+      />
+
+      <div class="movie-info">
+
+        <h1>{{ movie.title }}</h1>
+
+        <div class="movie-meta">
+          <span>{{ movie.language || 'N/A' }}</span>
+          •
+          <span>{{ movie.durationInMinutes || '--' }} mins</span>
+        </div>
+
+        <p class="desc">
+          {{ movie.description || 'No description available.' }}
+        </p>
+
+      </div>
+    </div>
+
+
+    <!-- Divider -->
+    <div class="section-divider">
+      <span>Available Theaters</span>
+    </div>
+
+
+    <!-- ================= THEATERS ================= -->
+
+    <div *ngIf="theaters.length > 0" class="theater-list">
+
+      <div
+        class="theater-card"
+        *ngFor="let t of theaters"
+      >
+
+        <div class="theater-info">
+
+          <h3>{{ t.theaterName }}</h3>
+
+          <div class="theater-sub">
+
+            <span class="date">
+              {{ t.showDate | date:'EEE, dd MMM' }}
+            </span>
+
+            <span class="address">
+              {{ t.theaterAddress }}, {{ t.theaterCity }}
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <div class="showtime">
+
+          <button>
+            {{ t.startTime }}
+          </button>
+
+          <span class="cancel">
+            Cancellation available
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ================= NO THEATERS ================= -->
+
+    <div
+    *ngIf="theaters.length === 0"
+    class="empty-state modern-empty"
+  >
+
+    <div class="empty-icon">🎬</div>
+
+    <h2>No Shows Available</h2>
+
+    <p>
+      We couldn’t find any theaters in
+      <span>{{ city }}</span>
+      for this movie.
+    </p>
+
+    <button (click)="goBack()">
+      Browse Other Movies
+    </button>
+
+  </div>
+
+
+  </ng-container>
+
+</div>

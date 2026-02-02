@@ -43,11 +43,32 @@ export class MovieDetails implements OnInit {
     });
   }
 
-  bookTickets() {
-    if (this.movie) {
-      this.router.navigate(['/layout/book', this.movie.movieId]);
-    }
+  // bookTickets() {
+  //   if (this.movie) {
+  //     this.router.navigate(['/layout/book', this.movie.movieId]);
+  //   }
+  // }
+
+ bookTickets() {
+  if (!this.movie) return;
+
+    const city = localStorage.getItem('selectedCity') || 'Mumbai';
+
+    console.log("pratik city is: ", city);
+    const slug = this.movie.title
+      .toLowerCase()
+      .replace(/\s+/g, '-'); // avatar way of water → avatar-way-of-water
+
+    this.router.navigate([
+      '/layout',
+      'movies',
+      city,
+      slug,
+      'buytickets',
+      this.movie.movieId
+    ]);
   }
+
 
   goBack() {
     this.router.navigate(['/layout/movies']);

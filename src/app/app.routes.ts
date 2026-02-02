@@ -28,10 +28,15 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/movie-details/movie-details').then(m => m.MovieDetails)
       },
+      // {
+      //   path: 'book/:id',
+      //   loadComponent: () =>
+      //     import('./pages/booking/booking').then(m => m.Booking)
+      // },
       {
-        path: 'book/:id',
+        path: 'movies/:city/:movieSlug/buytickets/:movieId',
         loadComponent: () =>
-          import('./pages/booking/booking').then(m => m.Booking)
+          import('./pages/theater/buy-tickets/buy-tickets').then(m => m.BuyTicketsComponent)
       },
       {
         path: '',

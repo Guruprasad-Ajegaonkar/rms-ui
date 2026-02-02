@@ -1,0 +1,27 @@
+<div class="page-container">
+
+  <h1>Theaters in {{ selectedCity }}</h1>
+
+  <!-- Loader -->
+  <div *ngIf="loading" class="loader-wrapper">
+    <div class="loader"></div>
+    <p class="loader-text">Loading theaters...</p>
+  </div>
+
+  <!-- Theater List -->
+  <div class="theatre-grid" *ngIf="!loading && theaters.length > 0">
+
+    <div class="theatre-card" *ngFor="let theater of theaters" (click)="openTheater(theater)">
+      <span class="theatre-name">{{ theater.name }}</span>,
+      <span class="theatre-address">{{ theater.address }}</span>,
+      <span class="theatre-city">{{ theater.city }}</span>
+    </div>
+
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!loading && theaters.length === 0" class="empty-state">
+    No theaters available
+  </div>
+
+</div>
