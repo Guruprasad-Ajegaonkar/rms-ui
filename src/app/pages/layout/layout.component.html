@@ -62,14 +62,42 @@
     </div>
   
     <!-- SEARCH -->
-    <input
-      type="text"
-      [(ngModel)]="searchTerm"
-      (input)="onSearch($event)"
-      placeholder="Search movies..."
-      class="search-input"
-    />
-  
+  <div class="search-container">
+  <input
+    type="text"
+    placeholder="Search movies..."
+    [(ngModel)]="searchTerm"
+    (input)="onSearch()"
+    class="search-input"
+  />
+
+  <div class="search-dropdown" *ngIf="searchResults.length > 0">
+    <div
+      class="search-item"
+      *ngFor="let movie of searchResults"
+      (click)="openMovie(movie)"
+    >
+      <!-- MOVIE POSTER -->
+      <img
+        class="search-movie-img"
+        [src]="movie.posterUrl || 'assets/images/no-poster.png'"
+        alt="{{ movie.title }}"
+      />
+
+      <!-- MOVIE INFO -->
+      <div class="search-movie-info">
+        <div class="search-movie-title">
+          {{ movie.title }}
+        </div>
+
+        <div class="search-movie-meta">
+          {{ movie.language }} • {{ movie.genre }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
     <!-- LOGOUT -->
     <button class="logout-btn" (click)="logout()">Logout</button>
   
