@@ -1,8 +1,10 @@
-import { Component, OnInit, Output, EventEmitter, Inject, PLATFORM_ID } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, Inject, PLATFORM_ID, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink, RouterModule, RouterOutlet } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
+import { MovieService } from '../../services/movie.service';
+
 
 @Component({
   selector: 'app-layout',
@@ -15,11 +17,19 @@ export class LayoutComponent  implements OnInit {
   @Output() searchTermChange = new EventEmitter<string>();
 
   user: any = {};
+     private movieService = inject(MovieService);
+
   
   selectedCity = '';
   showCityPopup = false;
   citySearch = '';
-  searchTerm = '';
+  filteredMovies: Movie[] = [];
+  movies: Movie[] = [];
+  searchTerm: string = '';
+allMovies: any[] = [];      // full list from API
+searchResults: any[] = [];  // filtered movies
+showSearchBox = false;
+
 
 
   constructor(
@@ -27,17 +37,43 @@ export class LayoutComponent  implements OnInit {
     @Inject(PLATFORM_ID) private platformId: Object
   ) {}
 
+  // ngOnInit() {
+  //   if (isPlatformBrowser(this.platformId)) {
+  //     const userData = localStorage.getItem('user');
+  //     if (userData) {
+  //       this.user = JSON.parse(userData);
+  //       const savedCity = localStorage.getItem('selectedCity') || 'Mumbai';
+  //       this.selectedCity = savedCity;
+  //     }
+  //   }
+  // }
+
+
   ngOnInit() {
-    if (isPlatformBrowser(this.platformId)) {
-      const userData = localStorage.getItem('user');
-      if (userData) {
-        this.user = JSON.parse(userData);
-        const savedCity = localStorage.getItem('selectedCity') || 'Mumbai';
-        this.selectedCity = savedCity;
-      }
+  if (isPlatformBrowser(this.platformId)) {
+    const userData = localStorage.getItem('user');
+    if (userData) {
+      this.user = JSON.parse(userData);
+      const savedCity = localStorage.getItem('selectedCity') || 'Mumbai';
+      this.selectedCity = savedCity;
+    } else {
+      this.router.navigate(['/login']);
+      return;
     }
   }
 
+ this.movieService.getAllMovies().subscribe({
+  next: (response: any) => {
+    console.log('API RESPONSE', response);
+
+    this.allMovies = response.data;   // ✅ STORE DATA HERE
+    this.searchResults = [];          // clear dropdown initially
+  },
+  error: (err) => {
+    console.error('API Error', err);
+  }
+});
+}
   navigate(page: string) {
   if (page === 'movies') {
     // ✅ Movies button → dashboard.html page
@@ -53,7 +89,7 @@ cities: string[] = [
   'Chandigarh', 'Kochi'
 ];
  
-toggleCityPopup() {
+toggleCityPopup() { 
   this.showCityPopup = !this.showCityPopup;
 }
  
@@ -68,10 +104,30 @@ filteredCities() {
   );
 }
 
-  onSearch(event: any) {
-    this.searchTerm = event.target.value;
-    this.searchTermChange.emit(this.searchTerm);
+  // onSearch(event: any) {
+  //   this.searchTerm = event.target.value;
+  //   this.searchTermChange.emit(this.searchTerm);
+  // }
+onSearch() {
+  const term = this.searchTerm.trim().toLowerCase();
+
+  if (!term) {
+    this.searchResults = [];
+    return;
   }
+
+  this.searchResults = this.allMovies.filter(movie =>
+    movie.title.toLowerCase().includes(term) ||
+    movie.language.toLowerCase().includes(term)
+  );
+
+  console.log('ALL MOVIES IN LAYOUT:', this.allMovies);
+}
+openMovie(movie: any) {
+  this.router.navigate(['/layout/movie-details', movie.movieId]);
+  this.searchResults = [];
+  this.searchTerm = '';
+}
 
   logout() {
     if (isPlatformBrowser(this.platformId)) {
@@ -80,3 +136,4 @@ filteredCities() {
     this.router.navigate(['/login']);
   }
 }
+

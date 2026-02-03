@@ -130,19 +130,9 @@ export class Dashboard implements OnInit, OnDestroy {
     }
   }
  
-  selectMovie(movie: any) {
-  console.log('Clicked movie:', movie);
-
-  const movieId = movie.movieId ?? movie.id;
-
-  if (!movieId) {
-    console.error('Movie ID missing!', movie);
-    return;
+  selectMovie(movie: Movie) {
+    this.router.navigate(['/book', movie.id]);
   }
-
-  this.router.navigate(['/layout/movie-details', movieId]);
-}
-
  
   logout() {
     if (isPlatformBrowser(this.platformId)) {

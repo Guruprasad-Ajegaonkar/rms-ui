@@ -1075,4 +1075,119 @@
     padding: 16px;
   }
 }
- 
+/* ================= SEARCH DROPDOWN (NEW) ================= */
+/* ===============================
+/* ===============================
+   HEADER / NAVBAR FIX
+================================ */
+header,
+.common-navbar {
+  position: relative;
+  overflow: visible !important;   /* 🔥 dropdown allow */
+  z-index: 1000;
+}
+
+/* ===============================
+   SEARCH WRAPPER
+================================ */
+.search-wrapper,
+.search-container {
+  position: relative;
+  width: 360px;        /* ⬅️ thoda bada */
+  z-index: 2000;       /* 🔥 navbar ke upar */
+}
+
+/* ===============================
+   SEARCH INPUT
+================================ */
+.search-input {
+  width: 100%;
+  padding: 14px 20px;   /* ⬅️ input height increase */
+  border-radius: 32px;
+  border: 2px solid #1db954;
+  font-size: 15px;      /* ⬅️ text thoda bada */
+  outline: none;
+  background: #fff;
+}
+
+/* ===============================
+   SEARCH DROPDOWN
+================================ */
+.search-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  width: 100%;
+
+  max-height: 360px;    /* ⬅️ zyada visible items */
+  overflow-y: auto;
+
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
+
+  z-index: 99999;       /* 🔥 ALWAYS ABOVE SLIDER */
+}
+
+/* ===============================
+   SEARCH ITEM (IMAGE + TEXT)
+================================ */
+.search-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;            /* ⬅️ image-text gap */
+
+  padding: 16px 18px;   /* ⬅️ row height bada */
+  cursor: pointer;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background 0.2s ease;
+}
+
+.search-item:last-child {
+  border-bottom: none;
+}
+
+.search-item:hover {
+  background: #f6f6f6;
+}
+
+/* ===============================
+   MOVIE POSTER
+================================ */
+.search-movie-img {
+  width: 64px;          /* ⬅️ IMAGE BADI */
+  height: 92px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+/* ===============================
+   MOVIE INFO
+================================ */
+.search-movie-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.search-movie-title {
+  font-size: 16px;      /* ⬅️ title bigger */
+  font-weight: 600;
+  color: #222;
+}
+
+.search-movie-meta {
+  font-size: 13px;
+  color: #777;
+  margin-top: 4px;
+}
+
+/* ===============================
+   SLIDER (FORCE BELOW DROPDOWN)
+================================ */
+.featured-slider-section,
+.slider-container,
+.slider-wrapper {
+  position: relative;
+  z-index: 1;           /* 🔥 dropdown se neeche */
+}
