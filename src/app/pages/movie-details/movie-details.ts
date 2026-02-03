@@ -52,7 +52,8 @@ export class MovieDetails implements OnInit {
  bookTickets() {
   if (!this.movie) return;
 
-    const city = localStorage.getItem('selectedCity') || 'Mumbai';
+    // const city = localStorage.getItem('selectedCity') || 'Mumbai';
+    const city = 'Pune';
 
     console.log("pratik city is: ", city);
     const slug = this.movie.title

@@ -13,15 +13,23 @@ import { HttpClientModule } from '@angular/common/http';
 })
 export class BuyTicketsComponent implements OnInit {
 
-  // Always initialized (no undefined)
   movie: any = null;
+
+  shows: any[] = [];
+
   theaters: any[] = [];
 
-  city: string = '';
-  movieId: string = '';
+  city = '';
+  movieId = '';
 
-  loading: boolean = true;
-  errorMessage: string = '';
+  pageLoading = true;
+
+  showLoading = false;
+
+  errorMessage = '';
+
+  availableDates: Date[] = [];
+  selectedDate!: Date;
 
   constructor(
     private theaterService: TheaterService,
@@ -29,9 +37,9 @@ export class BuyTicketsComponent implements OnInit {
     private route: ActivatedRoute
   ) {}
 
+
   ngOnInit(): void {
 
-    // Get route params safely
     this.city = this.route.snapshot.paramMap.get('city') ?? '';
     this.movieId = this.route.snapshot.paramMap.get('movieId') ?? '';
 
@@ -40,50 +48,183 @@ export class BuyTicketsComponent implements OnInit {
       return;
     }
 
-    // Load data
+    this.initDates();
+
     this.loadMovie();
-    this.loadTheaters();
+    this.loadShows(true); // First load
   }
 
+  private initDates(): void {
+
+    const today = new Date();
+
+    this.availableDates = [];
+
+    for (let i = 0; i < 3; i++) {
+
+      const d = new Date(today);
+      d.setDate(today.getDate() + i);
+
+      this.availableDates.push(d);
+    }
+
+    this.selectedDate = this.availableDates[0];
+  }
+
+
   private loadMovie(): void {
+
     this.theaterService.getMovieById(this.movieId).subscribe({
+
       next: (res: any) => {
+
         this.movie = res?.data ?? res ?? null;
 
         if (!this.movie) {
           this.handleError('Movie not found');
         }
       },
+
       error: () => {
-        this.handleError('Failed to load movie details');
+        this.handleError('Failed to load movie');
       }
     });
   }
 
-  private loadTheaters(): void {
-    this.loading = true;
+
+  loadShows(firstLoad = false): void {
+
+    if (firstLoad) {
+      this.pageLoading = true;
+    } else {
+      this.showLoading = true;
+    }
+
+    const dateStr = this.formatDate(this.selectedDate);
 
     this.theaterService
-      .getTheatersByCityandMovie(this.city, this.movieId)
+      .getShows(this.movieId, this.city, dateStr)
       .subscribe({
+
         next: (data: any[]) => {
-          this.theaters = data ?? [];
-          this.loading = false;
+
+          this.shows = data ?? [];
+
+          this.groupByTheater();
+
+          this.pageLoading = false;
+          this.showLoading = false;
         },
+
         error: () => {
-          this.handleError('Failed to load theaters');
+          this.handleError('Failed to load shows');
         }
       });
   }
 
-  goBack() {
+  onDateSelect(date: Date): void {
+
+    if (this.selectedDate === date) return;
+
+    this.selectedDate = date;
+
+    this.loadShows();
+  }
+
+
+  private groupByTheater(): void {
+
+    const map = new Map<string, any>();
+
+    for (const show of this.shows) {
+
+      if (!map.has(show.theaterId)) {
+
+        map.set(show.theaterId, {
+
+          theaterId: show.theaterId,
+          theaterName: show.theaterName,
+          theaterCity: show.theaterCity,
+          theaterAddress: show.theaterAddress,
+
+          showDate: show.showDate,
+
+          timings: []
+        });
+      }
+
+      map.get(show.theaterId).timings.push({
+
+        showId: show.showId,
+
+        time: show.startTime,
+
+        status: show.status
+      });
+    }
+
+    this.theaters = Array.from(map.values());
+  }
+
+
+  private formatDate(date: Date): string {
+
+    return date.toISOString().split('T')[0];
+  }
+
+  goBack(): void {
+
     this.router.navigate(['/layout/movies']);
   }
 
   private handleError(message: string): void {
+
     this.errorMessage = message;
-    this.loading = false;
+
+    this.pageLoading = false;
+    this.showLoading = false;
+
     this.movie = null;
     this.theaters = [];
   }
+
+  bookShow(showId: string): void {
+
+    // this.router.navigate(['/layout/seats', showId]);
+    console.log("booking clicked: ", showId);
+  }
+
+  getDayLabel(date: Date): string {
+
+    const today = new Date();
+    const tomorrow = new Date();
+
+    tomorrow.setDate(today.getDate() + 1);
+
+    if (date.toDateString() === today.toDateString()) {
+      return 'Today';
+    }
+
+    if (date.toDateString() === tomorrow.toDateString()) {
+      return 'Tomorrow';
+    }
+
+    return date.toLocaleDateString('en-US', { weekday: 'short' });
+  }
+
+  formatTime(time: string): string {
+
+    if (!time) return '';
+
+    const [hour, minute] = time.split(':').map(Number);
+
+    const period = hour >= 12 ? 'PM' : 'AM';
+
+    const h = hour % 12 || 12;
+
+    return `${h.toString().padStart(2, '0')}:${minute
+      .toString()
+      .padStart(2, '0')} ${period}`;
+  }
+
 }

@@ -21,18 +21,13 @@ export class TheaterService {
     return this.http.get<any[]>(`${this.baseUrl}/getAllTheaters`);
   }
 
-  // Get theaters by city dynamically
-  getTheatersByCityandMovie(city: string, movieId: string): Observable<any[]> {
+  getShows(movieId: string, city: string, date: string) {
+
     return this.http.get<any[]>(
-      `${this.showUrl}/theaters?movieId=${movieId}&city=${city}`
+      `${this.showUrl}/search?movieId=${movieId}&city=${city}&date=${date}`
     );
   }
-// /theaters?movieId=695e1f843059e21f0bdbebba&city=Pune
 
-  // Get movie details by movieId
-  // getMovieById(movieId: string): Observable<any> {
-  //   return this.http.get<any>(`${this.movieUrl}/${movieId}`);
-  // }
 
   getMovieById(movieId: string) {
     return this.http.get<any>(`${this.movieUrl}/${movieId}`);
