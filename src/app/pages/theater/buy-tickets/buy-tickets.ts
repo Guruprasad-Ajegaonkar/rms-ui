@@ -190,7 +190,7 @@ export class BuyTicketsComponent implements OnInit {
 
   bookShow(showId: string): void {
 
-    // this.router.navigate(['/layout/seats', showId]);
+    this.router.navigate(['/seats', showId]);
     console.log("booking clicked: ", showId);
   }
 

@@ -45,6 +45,20 @@ export const routes: Routes = [
       }
     ]
   },
+  {
+    path: 'payment',
+    loadComponent: () =>
+      import('./pages/payment/payment.component')
+        .then(m => m.PaymentComponent),
+    canActivate: [seatSelectedGuard]
+  },
+   {
+    path: 'seats/:showId',
+    loadComponent: () =>
+      import(
+        './pages/seat-selection/seat-selection-page/seat-selection-page.component'
+      ).then(m => m.SeatSelectionPageComponent)
+    },
 
   {
     path: '',
@@ -55,5 +69,10 @@ export const routes: Routes = [
   {
     path: '**',
     redirectTo: 'login'
-  }
+  },
+
+ 
+ 
+
+
 ];
