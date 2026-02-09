@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TheaterService } from '../../../services/theater';
 import { HttpClientModule } from '@angular/common/http';
+import { BookingService } from '../../../services/booking.service';
 
 @Component({
   selector: 'app-buy-tickets',
@@ -34,7 +35,8 @@ export class BuyTicketsComponent implements OnInit {
   constructor(
     private theaterService: TheaterService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private bookingService:BookingService
   ) {}
 
 
@@ -188,11 +190,45 @@ export class BuyTicketsComponent implements OnInit {
     this.theaters = [];
   }
 
-  bookShow(showId: string): void {
+ bookShow(showId: string): void {
 
-    this.router.navigate(['/seats', showId]);
-    console.log("booking clicked: ", showId);
-  }
+  console.log("Show clicked:", showId);
+
+
+  const payload = {
+    showId: showId,
+    userId: 'USER123', // login user id
+    movieId: this.movieId
+  };
+
+
+  this.bookingService.createSession(payload)
+    .subscribe({
+
+      next: (res: any) => {
+
+        console.log("Session created:", res);
+
+        const bookingId = res.bookingId;
+
+        //  Navigate with bookingId
+        this.router.navigate(
+          ['/seats', showId],
+          {
+            queryParams: {
+              bookingId: bookingId
+            }
+          }
+        );
+      },
+
+      error: (err) => {
+        console.error("Session failed:", err);
+        alert("Unable to start booking session");
+      }
+
+    });
+}
 
   getDayLabel(date: Date): string {
 
