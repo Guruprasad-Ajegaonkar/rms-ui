@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { seatSelectedGuard } from './pages/seat-selection/guards/seat-selected.guard';
+import { PaymentSuccess } from './payment-success/payment-success';
 
 export const routes: Routes = [
   {
@@ -59,14 +60,30 @@ export const routes: Routes = [
         './pages/seat-selection/seat-selection-page/seat-selection-page.component'
       ).then(m => m.SeatSelectionPageComponent)
     },
-    {
+      {
     path: 'payment-mode',
     loadComponent: () =>
     import('./pages/payment-mode/payment-mode')
       .then(m => m.PaymentModeComponent)
   },
+  
+   {
+    path: 'seats/:showId',
+    loadComponent: () =>
+      import(
+        './pages/seat-selection/seat-selection-page/seat-selection-page.component'
+      ).then(m => m.SeatSelectionPageComponent)
+    },
 
-
+      {
+    path: 'payment',
+    loadComponent: () =>
+      import('./pages/payment/payment.component').then(m => m.PaymentComponent),
+    canActivate: [seatSelectedGuard]
+  
+  },
+  { path:'payment-success', component:PaymentSuccess  },
+   
   {
     path: '',
     redirectTo: 'login',
