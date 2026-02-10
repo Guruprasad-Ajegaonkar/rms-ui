@@ -83,11 +83,13 @@ export class PaymentComponent implements OnInit, OnDestroy {
  
   onPayNow(): void {
     // dummy payment success
-    alert(`✅ Payment Successful!\nSeats: ${this.seatLabels}\nTotal: ₹${this.totalAmount}`);
+    // alert(`✅ Payment Successful!\nSeats: ${this.seatLabels}\nTotal: ₹${this.totalAmount}`);
+
+     this.router.navigate(['/payment-mode']);
  
     sessionStorage.removeItem('selectedSeats');
     sessionStorage.removeItem('totalAmount');
  
-    this.router.navigate(['/dashboard']);
+    // this.router.navigate(['/dashboard']);
   }
 }

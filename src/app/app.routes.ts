@@ -59,6 +59,13 @@ export const routes: Routes = [
         './pages/seat-selection/seat-selection-page/seat-selection-page.component'
       ).then(m => m.SeatSelectionPageComponent)
     },
+    {
+    path: 'payment-mode',
+    loadComponent: () =>
+    import('./pages/payment-mode/payment-mode')
+      .then(m => m.PaymentModeComponent)
+  },
+
 
   {
     path: '',

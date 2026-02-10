@@ -1,0 +1,83 @@
+<div class="payment-container">
+  <div class="payment-card">
+
+
+<!-- Header -->
+<div class="payment-header">
+  <h2>Select Payment Mode</h2>
+  <div class="timer">
+    Time Left: {{ timeText }}
+  </div>
+</div>
+
+<!-- Amount -->
+<div class="amount-box">
+  <span>Total Payable</span>
+  <h3>₹{{ totalAmount }}</h3>
+</div>
+
+<!-- Payment Options -->
+<div class="payment-options">
+
+  <label class="option">
+    <input
+      type="radio"
+      name="paymentMode"
+      value="UPI"
+      [(ngModel)]="selectedMode">
+    UPI
+  </label>
+
+  <label class="option">
+    <input
+      type="radio"
+      name="paymentMode"
+      value="CARD"
+      [(ngModel)]="selectedMode">
+    Credit / Debit Card
+  </label>
+
+</div>
+
+<!-- Dynamic Form -->
+<div class="payment-form">
+
+  <!-- UPI -->
+  <input
+    *ngIf="selectedMode === 'UPI'"
+    name="upiId"
+    [(ngModel)]="upiId"
+    placeholder="Enter UPI ID">
+
+  <!-- CARD -->
+  <div *ngIf="selectedMode === 'CARD'">
+
+    <input
+      name="cardNumber"
+      [(ngModel)]="cardNumber"
+      placeholder="Card Number">
+
+    <input
+      name="cardName"
+      placeholder="Name on Card">
+
+  </div>
+
+</div>
+
+<!-- Buttons -->
+<button
+  class="pay-btn"
+  (click)="pay()">
+  Pay Now
+</button>
+
+<button
+  class="cancel-btn"
+  routerLink="/shows">
+  Cancel
+</button>
+
+
+  </div>
+</div>

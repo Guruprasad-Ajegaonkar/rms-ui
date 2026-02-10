@@ -31,14 +31,14 @@ export class SeatSelectionPageComponent {
  
   constructor(private router: Router) {}
  
-  // ✅ This function will be called from seat-grid
+  //  This function will be called from seat-grid
   onSelectedSeatsChange(seats: SeatUI[]): void {
     this.selectedSeats = seats;
  
     this.totalAmount = this.selectedSeats.reduce((sum, s) => sum + (s.price || 0), 0);
   }
  
-  // ✅ Proceed to payment
+  //  Proceed to payment
   onProceed(): void {
     if (!this.selectedSeats || this.selectedSeats.length === 0) return;
  
