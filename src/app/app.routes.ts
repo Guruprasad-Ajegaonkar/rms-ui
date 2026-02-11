@@ -28,6 +28,7 @@ export const routes: Routes = [
       import(
         './pages/seat-selection/seat-selection-page/seat-selection-page.component'
       ).then(m => m.SeatSelectionPageComponent)
+    },
   {
   path: 'dashboard',
   loadComponent: () =>

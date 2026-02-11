@@ -5,10 +5,9 @@ export type SeatStatus = 'AVAILABLE' | 'SELECTED' | 'BOOKED' | 'LOCKED';
 export type SeatType = 'SILVER' | 'GOLD' | 'RECLINER';
  
 export interface SeatUI {
-  id: string;          // unique id for seat
-  rowLabel: string;    // A, B, C
-  seatNumber: number;  // 1,2,3...
-  label: string;       // A1, A2
+  seatId: string;       // A1
+  rowLabel: string;     // A
+  seatNumber: number;   // 1
   price: number;
   status: SeatStatus;
   type: SeatType;
@@ -22,10 +21,17 @@ export interface SeatUI {
   styleUrls: ['./seat.component.css'],
 })
 export class SeatComponent {
-  @Input({ required: true }) seat!: SeatUI;
  
-  // click seat -> emit seat so parent can update status
+  @Input({ required: true }) seat!: SeatUI;
   @Output() seatClick = new EventEmitter<SeatUI>();
+ 
+  get seatClasses(): string {
+    return `
+      seat
+      ${this.seat.status.toLowerCase()}
+      ${this.seat.type.toLowerCase()}
+    `;
+  }
  
   get isDisabled(): boolean {
     return this.seat.status === 'BOOKED' || this.seat.status === 'LOCKED';
@@ -36,4 +42,3 @@ export class SeatComponent {
     this.seatClick.emit(this.seat);
   }
 }
- 
