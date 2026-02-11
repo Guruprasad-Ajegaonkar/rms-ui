@@ -1,0 +1,150 @@
+/* Page Background */
+.payment-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #141e30, #243b55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Card Box */
+.payment-card {
+  width: 420px;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+/* Header */
+.payment-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.payment-header h2 {
+  margin: 0;
+  font-size: 22px;
+  color: #333;
+}
+
+.timer {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #e53935;
+  font-weight: bold;
+}
+
+/* Amount Box */
+.amount-box {
+  background: #f5f7fa;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.amount-box span {
+  color: #666;
+  font-size: 14px;
+}
+
+.amount-box h3 {
+  margin: 5px 0 0;
+  color: #111;
+}
+
+/* Payment Options */
+.payment-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.option {
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.option:hover {
+  border-color: #1976d2;
+  background: #f0f7ff;
+}
+
+.option input {
+  accent-color: #1976d2;
+}
+
+/* Input Fields */
+.payment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.payment-form input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.payment-form input:focus {
+  outline: none;
+  border-color: #1976d2;
+}
+
+/* Buttons */
+.pay-btn {
+  margin-top: 10px;
+  background: linear-gradient(90deg, #43a047, #2e7d32);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.pay-btn:hover {
+  background: linear-gradient(90deg, #2e7d32, #1b5e20);
+}
+
+.cancel-btn {
+  margin-top: 8px;
+  background: transparent;
+  border: none;
+  color: #777;
+  cursor: pointer;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .payment-card {
+    width: 100%;
+    padding: 18px;
+  }
+}

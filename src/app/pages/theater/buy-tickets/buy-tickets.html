@@ -1,0 +1,145 @@
+<div class="buy-page">
+
+  <div *ngIf="pageLoading" class="loader-wrapper">
+    <div class="loader"></div>
+    <p>Loading booking details...</p>
+  </div>
+
+  <div *ngIf="!pageLoading && errorMessage" class="empty-state error">
+    <h2>Oops</h2>
+    <p>{{ errorMessage }}</p>
+  </div>
+
+  <ng-container *ngIf="!pageLoading && !errorMessage && movie">
+
+    <div class="movie-header">
+
+      <img
+        [src]="movie.posterUrl || 'assets/no-poster.png'"
+        [alt]="movie.title"
+      />
+
+      <div class="movie-info">
+
+        <h1>{{ movie.title }}</h1>
+
+        <div class="movie-meta">
+          <span>{{ movie.language }}</span>
+          •
+          <span>{{ movie.durationInMinutes }} mins</span>
+        </div>
+
+        <p class="desc">
+          {{ movie.description }}
+        </p>
+
+      </div>
+    </div>
+
+    <div class="date-bar">
+
+      <button
+        *ngFor="let d of availableDates"
+        (click)="onDateSelect(d)"
+        [class.active]="d === selectedDate"
+      >
+
+        <span class="day">
+          {{ getDayLabel(d) }}
+        </span>
+
+        <span class="date">
+          {{ d | date:'dd MMM' }}
+        </span>
+
+      </button>
+
+    </div>
+
+    <!-- DIVIDER -->
+    <div class="section-divider">
+      <span>Available Theaters</span>
+    </div>
+
+    <div *ngIf="showLoading" class="mini-loader">
+
+      <div class="loader"></div>
+
+      <p>Loading shows...</p>
+
+    </div>
+
+    <div
+      *ngIf="!showLoading && theaters.length > 0"
+      class="theater-list"
+    >
+
+      <div
+        class="theater-card"
+        *ngFor="let t of theaters"
+      >
+
+        <div class="theater-info">
+
+          <h3>{{ t.theaterName }}</h3>
+
+          <div class="theater-sub">
+
+            <span class="address">
+              {{ t.theaterAddress }},
+              {{ t.theaterCity }}
+            </span>
+
+          </div>
+
+        </div>
+
+        <div class="showtime">
+
+          <div class="time-grid">
+
+            <button
+              *ngFor="let s of t.timings"
+              (click)="bookShow(s.showId)"
+              [disabled]="s.status !== 'AVAILABLE'"
+              [class.disabled]="s.status !== 'AVAILABLE'"
+            >
+              {{ formatTime(s.time) }}
+            </button>
+
+          </div>
+
+          <span class="cancel">
+            Cancellation available
+          </span>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+    <!-- EMPTY -->
+    <div
+      *ngIf="!showLoading && theaters.length === 0"
+      class="empty-state modern-empty"
+    >
+
+      <div class="empty-icon">🎬</div>
+
+      <h2>No Shows Available</h2>
+
+      <p>
+        No shows in {{ city }} for this date.
+      </p>
+
+      <button (click)="goBack()">
+        Browse Movies
+      </button>
+
+    </div>
+
+  </ng-container>
+
+</div>

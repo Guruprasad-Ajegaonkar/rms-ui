@@ -1,117 +1,7 @@
   <div class="dashboard-container">
     <!-- HEADER & CONTENT (SAME AS BEFORE) -->
-    <header class="dashboard-header">
-  
-    <!-- LEFT: LOGO + BRAND -->
-    <div class="logo-section">
-      <img src="assets/images/MicrosoftTeams-image.png"
-          alt="RMS logo"
-          class="main-logo" />
-      <div class="brand-text">Xoriant RMS</div>
-    </div>
-  
-    <!-- NAV -->
-    <div class="nav-row">
-      <button class="nav-btn active">🏠 Home</button>
-      <!-- <button class="nav-btn">🎬 Movies</button> -->
-         <button
-  class="nav-btn"
-  routerLink="/movies"
-  routerLinkActive="active"
->
-  🎬 Movies
-</button>
-    </div>
   
   
-    <!-- 📍 LOCATION -->
-    <div class="city-selector">
-      <button class="city-btn" (click)="toggleCityPopup()">
-        <span>📍</span>
-        <span>{{ selectedCity }}</span>
-        <span class="arrow">▾</span>
-      </button>
-  
-      <!-- CITY POPUP -->
-      <div class="city-popup" *ngIf="showCityPopup">
-        <div class="popup-header">
-          <span>Select City</span>
-          <span class="close" (click)="toggleCityPopup()">✕</span>
-        </div>
-  
-        <input
-          type="text"
-          placeholder="Search your city"
-          [(ngModel)]="citySearch"
-          class="city-search"
-        />
-  
-        <div class="city-grid">
-          <div
-            class="city-item"
-            *ngFor="let city of filteredCities()"
-            (click)="selectCity(city)">
-            {{ city }}
-          </div>
-        </div>
-      </div>
-    </div>
-  
-    <!-- SEARCH -->
-    <input
-      type="text"
-      [(ngModel)]="searchTerm"
-      (input)="onSearch()"
-      placeholder="Search movies..."
-      class="search-input"
-    />
-  
-    <!-- LOGOUT -->
-    <button class="logout-btn" (click)="logout()">Logout</button>
-  
-  </header>
-  
-  <router-outlet></router-outlet>
-  <!-- CITY OVERLAY -->
-  <div class="city-overlay" *ngIf="showCityPopup">
-  
-    <div class="city-modal">
-  
-      <!-- HEADER -->
-      <div class="city-modal-header">
-        <span>Select Your City</span>
-        <span class="close-btn" (click)="toggleCityPopup()">✕</span>
-      </div>
-  
-      <!-- SEARCH -->
-      <input
-        type="text"
-        [(ngModel)]="citySearch"
-        placeholder="Search for your city"
-        class="city-search"
-      />
-  
-      <!-- DETECT -->
-      <!-- <div class="detect-location">📍 Detect my location</div> -->
-  
-      <!-- POPULAR -->
-      <h4 class="popular-title">Popular Cities</h4>
-  
-      <div class="city-grid">
-        <div
-          class="city-card"
-          *ngFor="let city of filteredCities()"
-          (click)="selectCity(city)">
-          <div class="city-icon">🏙️</div>
-          <div class="city-name">{{ city }}</div>
-        </div>
-      </div>
-  
-      <!-- <div class="view-all">View All Cities</div> -->
-  
-    </div>
-  
-  </div>
   
   
     <!-- DYNAMIC HORIZONTAL SLIDESHOW -->
@@ -137,31 +27,55 @@
       </div>
     </section>
   
-    <!-- NOW SHOWING MOVIES -->
+    <!-- NOW SHOWING MOVIES --> 
+ 
     <section class="movies-section">
-      <div class="section-header">
-        <h2>Now Showing</h2>
-        <span class="movie-count">{{filteredMovies.length}} movies</span>
-      </div>
-      <div class="movies-grid">
-        <div class="movie-card" *ngFor="let movie of filteredMovies" (click)="selectMovie(movie)">
-          <div class="movie-image">
-            <img [src]="movie.image" [alt]="movie.title">
-            <div class="rating-badge">{{movie.rating}}/10</div>
-          </div>
-          <div class="movie-content">
-            <h3>{{movie.title}}</h3>
-            <div class="movie-genre">
-              <span *ngFor="let genre of movie.genre">{{genre}}</span>
-            </div>
-            <div class="movie-meta">
-              <span>{{movie.duration}}</span>
-              <span>{{movie.showtimes[0] || ''}}</span>
-            </div>
-          </div>
+  <div class="section-header">
+    <h2>Now Showing</h2>
+    <span class="movie-count">{{ movies.length }} movies</span>
+  </div>
+
+  <div *ngIf="loading" class="text-center">
+    <div class="spinner-border text-light"></div>
+  </div>
+
+  <div class="movies-grid" *ngIf="!loading">
+
+    <div
+      class="movie-card"
+      *ngFor="let movie of movies"
+      (click)="selectMovie(movie)"
+    >
+
+      <div class="movie-image">
+        <img
+          [src]="movie.posterUrl"
+          [alt]="movie.title"
+        />
+        <div class="rating-badge">
+          {{ movie.rating || 'N/A' }}/10
         </div>
       </div>
-    </section>
+
+      <div class="movie-content">
+        <h3 class="movie-title">{{ movie.title }}</h3>
+
+        <div class="movie-genre">
+          <span>{{ movie.language }}</span>
+        </div>
+
+        <div class="movie-meta">
+          <span>{{ movie.duration || '—' }}</span>
+          <span>{{ movie.releaseDate || '' }}</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
   
     <!-- UPCOMING MOVIES -->
     <section class="movies-section upcoming-section">

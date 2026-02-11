@@ -1,0 +1,476 @@
+/* ================= Base ================= */
+
+.buy-page {
+  max-width: 1200px;
+  margin: auto;
+  padding: 24px 16px 60px;
+  font-family: Inter, system-ui, sans-serif;
+  color: #1f2937;
+  background: #fafafa;
+}
+
+
+
+/* ================= Movie Header ================= */
+
+.movie-header {
+  display: flex;
+  gap: 28px;
+  padding: 28px;
+  border-radius: 20px;
+
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #fff;
+
+  margin-bottom: 36px;
+
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+
+.movie-header img {
+  width: 190px;
+  height: 270px;
+  object-fit: cover;
+
+  border-radius: 16px;
+
+  box-shadow: 0 10px 24px rgba(0,0,0,0.4);
+  flex-shrink: 0;
+}
+
+
+
+/* ================= Movie Info ================= */
+
+.movie-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+
+.movie-info h1 {
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+
+.movie-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+
+.movie-meta span {
+  background: rgba(255,255,255,0.15);
+
+  padding: 6px 14px;
+  border-radius: 999px;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+
+.desc {
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 640px;
+  color: #e5e7eb;
+}
+
+
+
+/* ================= Date Bar ================= */
+
+.date-bar {
+  display: flex;
+  gap: 12px;
+
+  overflow-x: auto;
+
+  padding: 12px 4px 18px;
+  margin-bottom: 20px;
+}
+
+
+.date-bar::-webkit-scrollbar {
+  display: none;
+}
+
+
+.date-bar button {
+  min-width: 90px;
+
+  border: none;
+  background: #ffffff;
+
+  border-radius: 14px;
+
+  padding: 10px 8px;
+
+  text-align: center;
+  cursor: pointer;
+
+  box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+
+  transition: all 0.25s ease;
+}
+
+
+.date-bar button:hover {
+  transform: translateY(-2px);
+}
+
+
+.date-bar button.active {
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: #fff;
+}
+
+
+.date-bar .day {
+  font-size: 13px;
+  font-weight: 700;
+  display: block;
+}
+
+
+.date-bar .date {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+
+
+/* ================= Section Divider ================= */
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  margin: 30px 0 24px;
+}
+
+
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  flex: 1;
+
+  height: 1px;
+
+  background: linear-gradient(
+    to right,
+    transparent,
+    #d1d5db,
+    transparent
+  );
+}
+
+
+.section-divider span {
+  font-size: 15px;
+  font-weight: 700;
+  color: #374151;
+}
+
+
+
+/* ================= Theater List ================= */
+
+.theater-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+
+
+/* ================= Theater Card ================= */
+
+.theater-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px;
+
+  padding: 20px 24px;
+
+  border-radius: 16px;
+
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+
+  transition: all 0.25s ease;
+}
+
+
+.theater-card:hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+}
+
+
+
+/* ================= Theater Info ================= */
+
+.theater-info h3 {
+  font-size: 17px;
+  font-weight: 700;
+
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+
+.theater-sub {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 10px 14px;
+
+  font-size: 13px;
+  color: #6b7280;
+}
+
+
+
+/* ================= Showtime ================= */
+
+.showtime {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  align-items: flex-end;
+}
+
+
+
+/* Timing Grid */
+
+.time-grid {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  justify-content: flex-end;
+}
+
+
+
+/* Time Button */
+
+.time-grid button {
+  min-width: 80px;
+
+  padding: 8px 14px;
+
+  border-radius: 999px;
+
+  border: 1px solid #22c55e;
+
+  background: #ecfdf5;
+  color: #15803d;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+
+  white-space: nowrap;
+}
+
+
+
+/* Hover */
+
+.time-grid button:hover:not(.disabled) {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #ffffff;
+
+  transform: scale(1.05);
+}
+
+
+
+/* Disabled */
+
+.time-grid button.disabled,
+.time-grid button:disabled {
+  background: #f3f4f6;
+
+  border-color: #d1d5db;
+  color: #9ca3af;
+
+  cursor: not-allowed;
+}
+
+
+
+/* Cancellation */
+
+.cancel {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+
+
+/* ================= Loader ================= */
+
+.loader-wrapper,
+.mini-loader {
+  text-align: center;
+  padding: 40px 0;
+}
+
+
+.loader {
+  width: 28px;
+  height: 28px;
+
+  border: 3px solid #e5e7eb;
+  border-top: 3px solid #111827;
+
+  border-radius: 50%;
+
+  margin: auto auto 10px;
+
+  animation: spin 0.7s linear infinite;
+}
+
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+
+/* ================= Empty State ================= */
+
+.modern-empty {
+  background: #ffffff;
+
+  border-radius: 18px;
+
+  padding: 50px 24px;
+
+  max-width: 480px;
+  margin: 50px auto;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+  gap: 14px;
+}
+
+
+.empty-icon {
+  font-size: 48px;
+}
+
+
+.modern-empty h2 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+
+.modern-empty p {
+  font-size: 14px;
+  color: #6b7280;
+
+  max-width: 320px;
+  line-height: 1.6;
+}
+
+
+.modern-empty button {
+  margin-top: 10px;
+
+  background: linear-gradient(135deg, #f43f5e, #ec4899);
+
+  border: none;
+  color: #fff;
+
+  padding: 10px 22px;
+
+  border-radius: 999px;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+
+
+/* ================= Responsive ================= */
+
+@media (max-width: 900px) {
+
+  .movie-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .movie-header img {
+    width: 160px;
+    height: 230px;
+  }
+
+  .movie-meta {
+    justify-content: center;
+  }
+
+  .desc {
+    max-width: 100%;
+  }
+}
+
+
+@media (max-width: 600px) {
+
+  .movie-info h1 {
+    font-size: 28px;
+  }
+
+  .theater-card {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .showtime {
+    align-items: flex-start;
+  }
+
+  .time-grid {
+    justify-content: flex-start;
+  }
+
+  .time-grid button {
+    min-width: 70px;
+    font-size: 12px;
+    padding: 7px 12px;
+  }
+}
