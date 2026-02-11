@@ -1,26 +1,32 @@
 <div class="seat-page">
  
+  <!-- Screen -->
   <app-screen-indicator label="SCREEN THIS WAY"></app-screen-indicator>
  
+  <!-- Legend -->
   <app-seat-legend></app-seat-legend>
  
-  <div class="main" *ngIf="!loading; else loader">
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    Loading Seats...
+  </div>
+ 
+  <!-- Seat Grid -->
+  <div *ngIf="!loading">
  
     <app-seat-grid
       [sections]="sections"
       (selectedSeatsChange)="onSelectedSeatsChange($event)">
     </app-seat-grid>
  
+    <!-- Summary -->
+    <app-seat-summary
+      [selectedSeats]="selectedSeats"
+      [totalAmount]="totalAmount"
+      (proceed)="onProceed()">
+    </app-seat-summary>
+ 
   </div>
  
-  <ng-template #loader>
-    <div class="loading">Loading seats... </div>
-  </ng-template>
- 
-  <app-seat-summary
-    [selectedSeats]="selectedSeats"
-    [totalAmount]="totalAmount"
-    (proceed)="onProceed()">
-  </app-seat-summary>
-
 </div>
+ 

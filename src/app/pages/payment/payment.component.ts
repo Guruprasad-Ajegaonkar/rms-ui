@@ -121,7 +121,8 @@ export class PaymentComponent implements OnInit, OnDestroy {
         alert(`Payment Successful!
 Seats: ${this.seatLabels}
 Total: ₹${this.totalAmount}`);
- 
+  // rest call
+
         sessionStorage.clear();
         this.router.navigate(['/dashboard']);
       },

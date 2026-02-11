@@ -6,8 +6,8 @@ export type SeatType = 'SILVER' | 'GOLD' | 'RECLINER';
  
 export interface SeatUI {
   seatId: string;       // A1
-  rowLabel: string;     // A
-  seatNumber: number;   // 1
+  row: string;     // A
+  number: number;   // 1
   price: number;
   status: SeatStatus;
   type: SeatType;
