@@ -3,14 +3,15 @@
   display: flex;
   flex-direction: column;
   gap: 18px;
-  padding: 10px 8px 90px; /* bottom padding so summary doesn't overlap */
+  padding: 10px 8px 90px;
 }
  
-/* Section header */
+/* Section Header */
+ 
 .section-header {
   display: flex;
-  align-items: baseline;
   justify-content: space-between;
+  align-items: baseline;
   padding: 0 6px;
   opacity: 0.95;
 }
@@ -28,6 +29,7 @@
 }
  
 /* Rows */
+ 
 .section-rows {
   display: flex;
   flex-direction: column;
@@ -38,8 +40,9 @@
   display: grid;
   grid-template-columns: 30px 1fr 30px;
   align-items: center;
-  gap: 8px;
 }
+ 
+/* Row Label */
  
 .row-label {
   text-align: center;
@@ -52,17 +55,18 @@
   opacity: 0.35;
 }
  
+/* Seats */
+ 
 .row-seats {
   display: flex;
-  align-items: center;
   justify-content: center;
   gap: 7px;
   flex-wrap: nowrap;
   padding: 6px 2px;
-  width: 100%;
 }
  
-/* aisle */
+/* Aisle Gap */
+ 
 .aisle-gap {
   width: 18px;
 }

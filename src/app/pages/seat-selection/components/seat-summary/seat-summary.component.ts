@@ -16,7 +16,7 @@ export class SeatSummaryComponent {
   @Output() proceed = new EventEmitter<void>();
  
   get selectedSeatLabels(): string {
-    return (this.selectedSeats || []).map(s => s.label).join(', ');
+    return (this.selectedSeats || []).map(s => s.seatId).join(', ');
   }
  
   onProceed(): void {

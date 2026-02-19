@@ -1,19 +1,43 @@
-.seat-page {
-  min-height: 100vh;
-  padding: 12px 10px 90px;
-  background: #f7f7f7;
-
-  /* .screen {
-    text-align: center;
-    font-weight: bold;
-    border-bottom: 2px solid #333;
-    margin-bottom: 20px;
-  } */
+.seat-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
 }
-.main {
-    max-width: 980px;
-    margin: 0 auto;
-    background: #fff;
-    border-radius: 14px 12px;
-    box-shadow: 0 14px 30px rgba(0,0,0,0.08);
-  }
+ 
+.seat-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+ 
+.row-label {
+  width: 20px;
+  font-weight: bold;
+}
+ 
+.seat {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  text-align: center;
+  line-height: 28px;
+  cursor: pointer;
+  font-size: 12px;
+}
+ 
+.available { background: #eee; }
+.selected { background: #4caf50; color: white; }
+.booked { background: #e53935; color: white; cursor: not-allowed; }
+.locked { background: #ff9800; color: white; }
+ 
+.legend {
+  margin-top: 20px;
+  text-align: center;
+}
+ 
+.summary {
+  margin-top: 20px;
+  text-align: center;
+}
+ 
