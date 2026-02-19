@@ -50,7 +50,7 @@ export class SeatSelectionPageComponent implements OnInit {
     this.loadSeatsFromBackend();
   }
  
-  // ================= LOAD SEATS =================
+  //  LOAD SEATS 
   private loadSeatsFromBackend(): void {
     this.loading = true;
  
@@ -72,112 +72,86 @@ export class SeatSelectionPageComponent implements OnInit {
       }
     });
   }
- 
-  // ================= CONVERT FLAT → SECTION/ROWS =================
-  // private convertFlatToSections(seats: any[]): SeatSection[] {
-  //   if (!seats || seats.length === 0) return [];
- 
-  //   const rowMap: { [key: string]: SeatUI[] } = {};
- 
-  //   seats.forEach(seat => {
-  //     const row = seat.row || 'A';
- 
-  //     if (!rowMap[row]) rowMap[row] = [];
- 
-  //     rowMap[row].push({
-  //       seatId: seat.seatId,
-  //       row: seat.row,
-  //       number: seat.number,
-  //       price: seat.price || 0,
-  //       status: seat.status,
-  //       type: 'SILVER'
-  //     } as SeatUI);
-  //   });
- 
-  //   // Convert → 2D rows array
-  //   const rows2D: SeatUI[][] = Object.keys(rowMap)
-  //     .sort()
-  //     .map(rowKey =>
-  //       rowMap[rowKey].sort((a, b) => a.number - b.number)
-  //     );
- 
-  //   return [
-  //     {
-  //       type: 'SILVER',
-  //       title: 'SILVER',
-  //       price: seats[0]?.price || 0,
-  //       rows: rows2D
-  //     }
-  //   ];
-  // }
 
-
-
-  private convertFlatToSections(seats: any[]): SeatSection[] {
- 
+//  CONVERT FLAT → SECTION/ROWS 
+private convertFlatToSections(seats: any[]): SeatSection[] {
   if (!seats || seats.length === 0) return [];
- 
-  const typeMap: { [key: string]: any[] } = {};
- 
-  // Step 1: Group seats by type
+
+  const typeMap: { [type: string]: any[] } = {};
+
   seats.forEach(seat => {
- 
-    const type = (seat.type || 'SILVER').toUpperCase();
- 
+
+    //  FINAL TYPE LOGIC — row based
+    const rowLetter = (seat.row || seat.seatId?.charAt(0) || 'A').toUpperCase();
+
+    let type: 'RECLINER' | 'GOLD' | 'SILVER';
+
+    if (rowLetter >= 'A' && rowLetter <= 'B') {
+      type = 'RECLINER';
+    } else if (rowLetter >= 'C' && rowLetter <= 'F') {
+      type = 'GOLD';
+    } else {
+      type = 'SILVER';
+    }
+
     if (!typeMap[type]) {
       typeMap[type] = [];
     }
- 
+
+    // attach corrected type back
+    seat.type = type;
+
     typeMap[type].push(seat);
   });
- 
+
   const sections: SeatSection[] = [];
- 
-  // Step 2: For each type create section
-  Object.keys(typeMap).forEach(type => {
- 
-    const rowMap: { [key: string]: SeatUI[] } = {};
- 
-    typeMap[type].forEach(seat => {
- 
-      const row = seat.row || 'A';
- 
-      if (!rowMap[row]) {
-        rowMap[row] = [];
-      }
- 
-      rowMap[row].push({
-        seatId: seat.seatId,
-        row: seat.row,
-        number: seat.number,
-        price: seat.price || 0,
-        status: seat.status,
-        type: type
-      } as SeatUI);
- 
+
+  Object.keys(typeMap)
+    .sort((a, b) => {
+      const order = { RECLINER: 1, GOLD: 2, SILVER: 3 };
+      return (order[a as keyof typeof order] || 99) -
+             (order[b as keyof typeof order] || 99);
+    })
+    .forEach(type => {
+
+      const seatsOfType = typeMap[type];
+      const rowMap: { [row: string]: SeatUI[] } = {};
+
+      seatsOfType.forEach(seat => {
+        const row = seat.row || 'A';
+
+        if (!rowMap[row]) rowMap[row] = [];
+
+        rowMap[row].push({
+          seatId: seat.seatId,
+          row: seat.row,
+          number: seat.number,
+          price: seat.price || 0,
+          status: seat.status,
+          type: type
+        } as SeatUI);
+      });
+
+      const rows2D: SeatUI[][] = Object.keys(rowMap)
+        .sort()
+        .map(rowKey =>
+          rowMap[rowKey].sort((a, b) => a.number - b.number)
+        );
+
+      sections.push({
+        type: type as 'RECLINER' | 'GOLD' | 'SILVER',
+        title: type,
+        price: seatsOfType[0]?.price || 0,
+        rows: rows2D
+      });
     });
- 
-    // Convert rows to 2D array sorted properly
-    const rows2D: SeatUI[][] = Object.keys(rowMap)
-      .sort()
-      .map(rowKey =>
-        rowMap[rowKey].sort((a, b) => a.number - b.number)
-      );
- 
-    sections.push({
-      type: type as 'SILVER' | 'GOLD' | 'RECLINER',
-      title: type,
-      price: typeMap[type][0]?.price || 0,
-      rows: rows2D
-    });
- 
-  });
- 
+
   return sections;
 }
+
+
  
- 
-  // ================= SELECTED SEATS =================
+  //  SELECTED SEATS 
   onSelectedSeatsChange(seats: SeatUI[]): void {
     this.selectedSeats = seats;
  
@@ -187,7 +161,7 @@ export class SeatSelectionPageComponent implements OnInit {
     );
   }
  
-  // ================= LOCK SEATS =================
+  //  LOCK SEATS 
   onProceed(): void {
     if (!this.selectedSeats || this.selectedSeats.length === 0) return;
  
@@ -205,6 +179,14 @@ export class SeatSelectionPageComponent implements OnInit {
         sessionStorage.setItem('totalAmount', String(this.totalAmount));
         sessionStorage.setItem('showId', this.showId);
  
+        // ADD THIS BLOCK
+      const showInfo = {
+      movieName: this.route.snapshot.queryParamMap.get('movieName') || 'Movie',
+      theatre: this.route.snapshot.queryParamMap.get('theatre') || 'Theatre',
+      showTime: this.route.snapshot.queryParamMap.get('showTime') || 'Show Time'
+    };
+
+sessionStorage.setItem('showInfo', JSON.stringify(showInfo));
         this.router.navigate(['/payment']);
       },
       error: (err) => {

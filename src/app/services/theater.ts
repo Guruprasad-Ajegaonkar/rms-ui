@@ -21,6 +21,11 @@ export class TheaterService {
     return this.http.get<any[]>(`${this.baseUrl}/getAllTheaters`);
   }
 
+  // ADDED — REQUIRED for payment page
+  getTheaterById(theaterId: string) {
+    return this.http.get<any>(`${this.baseUrl}/${theaterId}`);
+  }
+
   getShows(movieId: string, city: string, date: string) {
 
     return this.http.get<any[]>(
@@ -28,6 +33,10 @@ export class TheaterService {
     );
   }
 
+  // ADDED — MOST IMPORTANT for payment page
+  getShowById(showId: string) {
+    return this.http.get<any>(`${this.showUrl}/${showId}`);
+  }
 
   getMovieById(movieId: string) {
     return this.http.get<any>(`${this.movieUrl}/${movieId}`);

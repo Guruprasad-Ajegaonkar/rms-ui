@@ -1,22 +1,63 @@
-<div class="payment-container">
- 
-  <h2>Confirm Your Booking</h2>
- 
+<!--  PAGE LOADER -->
+<div class="payment-container" *ngIf="!pageLoading; else loadingTpl">
+
+  <!-- ================= MOVIE INFO ================= -->
+  <div class="show-card">
+    <div class="movie-name">
+      {{ movieName || 'Loading movie...' }}
+    </div>
+
+    <div class="theater-name">
+      {{ theaterName || 'Loading theatre...' }}
+    </div>
+
+    <div class="show-time">
+      {{ showTime || '--:--' }}
+    </div>
+  </div>
+
+  <!-- ================= TIMER ================= -->
   <div class="timer-box">
-    ⏳ Time Remaining:
-    <span class="timer">{{ formattedTime }}</span>
+    ⏳ Time left:
+    <span class="time">{{ formattedTime }}</span>
   </div>
- 
-  <div class="details-box">
-    <p><strong>Seats:</strong> {{ seatLabels }}</p>
-    <p><strong>Total:</strong> ₹{{ totalAmount }}</p>
+
+  <!-- ================= BOOKING SUMMARY ================= -->
+  <div class="summary-card">
+
+    <div class="row-item">
+      <div class="label">Seats</div>
+      <div class="value">
+        {{ seatLabels || '—' }}
+      </div>
+    </div>
+
+    <div class="row-item total-row">
+      <div class="label">Total Amount</div>
+      <div class="value amount">
+        ₹ {{ totalAmount || 0 }}
+      </div>
+    </div>
+
   </div>
- 
+
+  <!-- ================= PAY BUTTON ================= -->
   <button
     class="pay-btn"
-    [disabled]="loading"
-    (click)="onPayNow()">
-    {{ loading ? 'Processing...' : 'Pay Now' }}
+    (click)="onPayNow()"
+    [disabled]="loading">
+
+    <span *ngIf="!loading">💳 Pay Now</span>
+    <span *ngIf="loading">Processing...</span>
+
   </button>
- 
+
 </div>
+
+<!--  LOADING TEMPLATE -->
+<ng-template #loadingTpl>
+  <div class="payment-container loading-state">
+    <div class="loader"></div>
+    <p>Loading booking details...</p>
+  </div>
+</ng-template>

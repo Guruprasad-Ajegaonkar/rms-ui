@@ -11,16 +11,12 @@ export class SeatInventoryService {
  
   constructor(private http: HttpClient) {}
  
-  // ============================
   // Get seats by showId
-  // ============================
   getSeatsByShow(showId: string): Observable<any> {
     return this.http.get(`${this.BASE_URL}/show/${showId}`);
   }
  
-  // ============================
   // Lock seats
-  // ============================
   lockSeats(payload: {
     showId: string;
     seatNumber: string[];
@@ -28,9 +24,7 @@ export class SeatInventoryService {
     return this.http.post(`${this.BASE_URL}/lock`, payload);
   }
  
-  // ============================
   // Release seats (timer expire)
-  // ============================
   releaseSeats(payload: {
     showId: string;
     seatNumber: string[];
@@ -38,15 +32,13 @@ export class SeatInventoryService {
     return this.http.post(`${this.BASE_URL}/release`, payload);
   }
  
-  // ============================
   // Confirm seats (payment success)
-  // ============================
+
   confirmSeats(payload: {
     showId: string;
     seatNumber: string[];
   }): Observable<any> {
     return this.http.post(`${this.BASE_URL}/confirm`, payload);
   }
- 
 }
  

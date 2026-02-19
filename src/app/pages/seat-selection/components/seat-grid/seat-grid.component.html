@@ -1,7 +1,6 @@
 <div class="seat-grid-wrap">
- 
   <ng-container *ngFor="let section of sections">
- 
+
     <!-- Section Header -->
     <div class="section-header">
       <div class="section-title">
@@ -11,41 +10,45 @@
         ₹ {{ section.price }}
       </div>
     </div>
- 
+
     <!-- Rows -->
     <div class="section-rows">
- 
+
       <div class="seat-row" *ngFor="let row of section.rows">
- 
+
         <!-- Left Row Label -->
         <div class="row-label">
-          {{ row[0]?.row }}
+          {{ row?.[0]?.row }}
         </div>
- 
+
         <!-- Seats -->
         <div class="row-seats">
+
           <ng-container *ngFor="let seat of row; let i = index">
- 
-            <!-- Middle aisle gap -->
-            <div class="aisle-gap" *ngIf="i === (row.length / 2)"></div>
- 
+
+            <!--  fixed aisle -->
+            <div
+              class="aisle-gap"
+              *ngIf="i === getAisleIndex(row.length)">
+            </div>
+
             <app-seat
               [seat]="seat"
               (seatClick)="onSeatClick($event)">
             </app-seat>
- 
+
           </ng-container>
+
         </div>
- 
+
         <!-- Right Row Label -->
         <div class="row-label right">
-          {{ row[0]?.row }}
+          {{ row?.[0]?.row }}
         </div>
- 
+
       </div>
- 
+
     </div>
- 
+
   </ng-container>
- 
 </div>

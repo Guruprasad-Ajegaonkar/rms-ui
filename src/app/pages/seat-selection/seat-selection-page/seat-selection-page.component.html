@@ -1,8 +1,5 @@
 <div class="seat-page">
  
-  <!-- Screen -->
-  <app-screen-indicator label="SCREEN THIS WAY"></app-screen-indicator>
- 
   <!-- Legend -->
   <app-seat-legend></app-seat-legend>
  
@@ -19,6 +16,8 @@
       (selectedSeatsChange)="onSelectedSeatsChange($event)">
     </app-seat-grid>
  
+    <!-- Screen -->
+  <app-screen-indicator label="SCREEN THIS WAY"></app-screen-indicator>
     <!-- Summary -->
     <app-seat-summary
       [selectedSeats]="selectedSeats"
