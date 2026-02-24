@@ -1,96 +1,63 @@
-<div class="pay-page">
- 
-  <!-- Header -->
-  <div class="pay-header">
-    <button class="back" (click)="onBack()">←</button>
- 
-    <div class="header-title">
-      <div class="h1">Payment</div>
-      <div class="h2">Secure checkout</div>
+<!--  PAGE LOADER -->
+<div class="payment-container" *ngIf="!pageLoading; else loadingTpl">
+
+  <!-- ================= MOVIE INFO ================= -->
+  <div class="show-card">
+    <div class="movie-name">
+      {{ movieName || 'Loading movie...' }}
     </div>
- 
-    <div class="timer-box" [class.danger]="timeLeftSec <= 60">
-      <div class="timer-label">Time left</div>
-      <div class="timer-value">{{ timeText }}</div>
+
+    <div class="theater-name">
+      {{ theaterName || 'Loading theatre...' }}
     </div>
-  </div>
- 
-  <!-- Movie / Show Card -->
-  <div class="card movie-card">
-    <div class="movie-left">
-      <div class="poster">
-        🎬
-      </div>
- 
-      <div class="movie-info">
-        <div class="movie-name">{{ showInfo.movieName }}</div>
-        <div class="movie-meta">{{ showInfo.theatre }}</div>
-        <div class="movie-meta">{{ showInfo.showTime }}</div>
- 
-        <div class="chips">
-          <span class="chip">M-Ticket</span>
-          <span class="chip ghost">Cancellation not available</span>
-        </div>
-      </div>
+
+    <div class="show-time">
+      {{ showTime || '--:--' }}
     </div>
   </div>
- 
-  <!-- Seats + Amount -->
-  <div class="card">
-    <div class="section-title">Booking Summary</div>
- 
-    <div class="row">
+
+  <!-- ================= TIMER ================= -->
+  <div class="timer-box">
+    ⏳ Time left:
+    <span class="time">{{ formattedTime }}</span>
+  </div>
+
+  <!-- ================= BOOKING SUMMARY ================= -->
+  <div class="summary-card">
+
+    <div class="row-item">
       <div class="label">Seats</div>
-      <div class="value seat-pill">{{ seatLabels }}</div>
+      <div class="value">
+        {{ seatLabels || '—' }}
+      </div>
     </div>
- 
-    <div class="divider"></div>
- 
-    <!-- Breakdown -->
-    <div class="row small">
-      <div class="label">Tickets</div>
-      <div class="value">₹{{ totalAmount }}</div>
+
+    <div class="row-item total-row">
+      <div class="label">Total Amount</div>
+      <div class="value amount">
+        ₹ {{ totalAmount || 0 }}
+      </div>
     </div>
- 
-    <div class="row small">
-      <div class="label">Convenience fee</div>
-      <div class="value">₹{{ 30 }}</div>
-    </div>
- 
-    <div class="row small">
-      <div class="label">GST</div>
-      <div class="value">₹{{ 5 }}</div>
-    </div>
- 
-    <div class="divider"></div>
- 
-    <div class="row total">
-      <div class="label">Total Payable</div>
-      <div class="value big">₹{{ totalAmount + 35 }}</div>
-    </div>
+
   </div>
- 
-  <!-- Offers -->
-  <div class="card offer-card">
-    <div class="offer-icon">🏷️</div>
-    <div class="offer-text">
-      <div class="offer-title">Offers</div>
-      <div class="offer-sub">Apply promo code on next step</div>
-    </div>
-    <div class="offer-action">Apply</div>
-  </div>
- 
-  <!-- Sticky Pay Button -->
-  <div class="pay-footer">
-    <div class="footer-left">
-      <div class="footer-amt">₹{{ totalAmount + 35 }}</div>
-      <div class="footer-sub">incl. taxes</div>
-    </div>
- 
-    <button class="pay-btn" (click)="onPayNow()">
-      Pay Now
-    </button>
-  </div>
- 
+
+  <!-- ================= PAY BUTTON ================= -->
+  <button
+    class="pay-btn"
+    (click)="onPayNow()"
+    [disabled]="loading">
+
+    <span *ngIf="!loading">💳 Pay Now</span>
+    <span *ngIf="loading">Processing...</span>
+
+  </button>
+
 </div>
- 
+
+<!--  LOADING TEMPLATE -->
+<ng-template #loadingTpl>
+  <div class="payment-container loading-state">
+    <div class="loader"></div>
+    <p>Loading booking details...</p>
+  </div>
+</ng-template>

@@ -1,14 +1,9 @@
 <button
   type="button"
-  class="seat"
-  [class.available]="seat.status === 'AVAILABLE'"
-  [class.selected]="seat.status === 'SELECTED'"
-  [class.booked]="seat.status === 'BOOKED'"
-  [class.locked]="seat.status === 'LOCKED'"
+  [ngClass]="seatClasses"
   [disabled]="isDisabled"
-  [attr.aria-label]="seat.label"
-  [title]="seat.label + ' • ₹' + seat.price"
   (click)="onClick()"
 >
-  {{ seat.seatNumber }}
+  {{ seat.row }}{{ seat.number }}
 </button>
+ 
