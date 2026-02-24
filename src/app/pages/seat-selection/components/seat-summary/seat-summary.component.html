@@ -1,0 +1,19 @@
+<div class="summary" [class.hide]="selectedSeats.length === 0">
+ 
+  <div class="left">
+    <div class="seats">{{ selectedSeatLabels }}</div>
+    <div class="sub">Total: ₹{{ totalAmount }}</div>
+  </div>
+ 
+  <div class="right">
+    <button
+      type="button"
+      class="btn"
+      (click)="onProceed()"
+      [disabled]="selectedSeats.length === 0"
+    >
+      Proceed
+    </button>
+  </div>
+ 
+</div>

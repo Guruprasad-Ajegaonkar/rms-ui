@@ -1,0 +1,73 @@
+.seat-grid-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 10px 8px 90px;
+}
+ 
+/* Section Header */
+ 
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0 6px;
+  opacity: 0.95;
+}
+ 
+.section-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+ 
+.section-price {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.75;
+}
+ 
+/* Rows */
+ 
+.section-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+ 
+.seat-row {
+  display: grid;
+  grid-template-columns: 30px 1fr 30px;
+  align-items: center;
+}
+ 
+/* Row Label */
+ 
+.row-label {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.6;
+}
+ 
+.row-label.right {
+  opacity: 0.35;
+}
+ 
+/* Seats */
+ 
+.row-seats {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  flex-wrap: nowrap;
+  padding: 6px 2px;
+}
+ 
+/* Aisle Gap */
+ 
+.aisle-gap {
+  width: 18px;
+}
+ 

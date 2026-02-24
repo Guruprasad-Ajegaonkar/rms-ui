@@ -1,0 +1,80 @@
+<div class="overlay">
+  <div class="popup-card">
+
+    <!-- Header -->
+    @if (messages.length > 0) {
+      @if (isSuccess(messages[0].status)) {
+        <div class="tick-circle success">✓</div>
+        <h2>Payment Successful</h2>
+        <p>Your booking has been confirmed</p>
+      } @else {
+        <div class="tick-circle failure">✕</div>
+        <h2>Payment Failed</h2>
+        <p>Please try again</p>
+      }
+    } @else {
+      <div class="tick-circle pending">⏳</div>
+      <h2>Processing...</h2>
+      <p>Waiting for confirmation</p>
+    }
+
+    <!-- Booking Reference -->
+    @if (bookingId) {
+      <div class="booking-ref">
+        <span class="ref-label">Booking ID:</span>
+        <strong class="ref-value">{{ bookingId }}</strong>
+      </div>
+    }
+
+    <!--  Live WebSocket Messages -->
+    @if (messages.length > 0) {
+      <div class="ws-messages">
+        <div class="ws-header">
+          <span></span>
+        </div>
+        <div class="message-list">
+          @for (msg of messages; track msg.bookingId) {
+            <div
+              class="ws-message"
+              [ngClass]="isSuccess(msg.status) ? 'success' : 'failure'"
+            >
+              <span class="msg-icon">{{ getIcon(msg.status) }}</span>
+              <div class="msg-content">
+                <div class="msg-text">{{ msg.message }}</div>
+                <div class="msg-meta">
+                  <span class="booking-id">#{{ msg.bookingId }}</span>
+                  <span class="amount">₹{{ msg.amount }}</span>
+                  <span class="timestamp">{{ formatTime(msg.timestamp) }}</span>
+                </div>
+              </div>
+              <span
+                class="status-badge"
+                [class.badge-success]="isSuccess(msg.status)"
+                [class.badge-failure]="!isSuccess(msg.status)"
+              >
+                {{ msg.status }}
+              </span>
+            </div>
+          }
+        </div>
+      </div>
+    } @else {
+      <div class="ws-placeholder">
+        <div class="pulse-dot"></div>
+        <span>⏳ Waiting for backend confirmation...</span>
+      </div>
+    }
+
+    <!-- Retry Button (on failure) -->
+    @if (messages.length > 0 && !isSuccess(messages[0].status)) {
+      <button class="retry-btn" (click)="retryPayment()">
+        🔄 Retry Payment
+      </button>
+    }
+
+    <button class="home-btn" (click)="goToHome()">
+      🏠 Go to Home
+    </button>
+
+  </div>
+</div>

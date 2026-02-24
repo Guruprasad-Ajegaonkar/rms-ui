@@ -1,0 +1,43 @@
+.seat-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+ 
+.seat-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+ 
+.row-label {
+  width: 20px;
+  font-weight: bold;
+}
+ 
+.seat {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  text-align: center;
+  line-height: 28px;
+  cursor: pointer;
+  font-size: 12px;
+}
+ 
+.available { background: #eee; }
+.selected { background: #4caf50; color: white; }
+.booked { background: #e53935; color: white; cursor: not-allowed; }
+.locked { background: #ff9800; color: white; }
+ 
+.legend {
+  margin-top: 20px;
+  text-align: center;
+}
+ 
+.summary {
+  margin-top: 20px;
+  text-align: center;
+}
+ 
