@@ -167,6 +167,6 @@ filteredCities() {
   );
 }
  navigateToHome() {
-  this.router.navigate(['/dashboard-home']);  // ✅ Go to navbar page
+  this.router.navigate(['/layout']);  // ✅ Go to navbar page
 }
 }

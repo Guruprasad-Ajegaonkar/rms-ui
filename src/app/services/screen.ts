@@ -5,7 +5,7 @@ import { Observable } from 'rxjs';
 @Injectable({ providedIn: 'root' })
 export class ScreenService {
 
-  private baseUrl = 'http://localhost:9090/api/v1/screens';
+  private baseUrl = 'http://localhost:9091/api/v1/screens';
 
   constructor(private http: HttpClient) {}
 

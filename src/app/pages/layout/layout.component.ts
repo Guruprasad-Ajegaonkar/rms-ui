@@ -133,7 +133,7 @@ openMovie(movie: any) {
     if (isPlatformBrowser(this.platformId)) {
       localStorage.clear();
     }
-    this.router.navigate(['/login']);
+    this.router.navigate(['/dashboard']);
   }
 }
 

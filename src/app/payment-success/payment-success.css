@@ -1,4 +1,4 @@
-/* Dark background overlay */
+/* ── Overlay ── */
 .overlay {
   position: fixed;
   inset: 0;
@@ -9,60 +9,295 @@
   z-index: 999;
 }
 
-/* Popup card */
+/* ── Popup Card ── */
 .popup-card {
   background: #ffffff;
-  width: 360px;
+  width: 400px;
+  max-width: 90vw;
+  max-height: 90vh;
   padding: 30px;
-  border-radius: 14px;
+  border-radius: 20px;
   text-align: center;
-  animation: popup 0.3s ease-in-out;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  animation: popup 0.4s ease-in-out;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  overflow-y: auto;
 }
 
-/* Green tick */
+/* ── Tick Circle — 3 states ── */
 .tick-circle {
   width: 90px;
   height: 90px;
-  background: #28a745;
   color: white;
-  font-size: 54px;
+  font-size: 48px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto 20px;
+  transition: background 0.3s ease;
 }
 
-/* Text */
+/* ✅ SUCCESS - green */
+.tick-circle.success {
+  background: linear-gradient(135deg, #28a745, #20c997);
+  box-shadow: 0 8px 20px rgba(40, 167, 69, 0.35);
+}
+
+/* ❌ FAILURE - red */
+.tick-circle.failure {
+  background: linear-gradient(135deg, #dc3545, #c82333);
+  box-shadow: 0 8px 20px rgba(220, 53, 69, 0.35);
+}
+
+/* ⏳ PENDING - grey/blue */
+.tick-circle.pending {
+  background: linear-gradient(135deg, #6c757d, #495057);
+  box-shadow: 0 8px 20px rgba(108, 117, 125, 0.35);
+  animation: pulse 1.5s infinite;
+}
+
+/* ── Headings ── */
 h2 {
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   color: #333;
+  font-size: 24px;
+  font-weight: 800;
 }
 
 p {
   color: #666;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
+  font-size: 15px;
 }
 
-/* Button */
+/* ── Booking Reference ── */
+.booking-ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f0f4ff;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 10px;
+  padding: 8px 16px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+.ref-label {
+  color: #666;
+}
+
+.ref-value {
+  color: #3b82f6;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* ── WebSocket Messages Panel ── */
+.ws-messages {
+  background: linear-gradient(135deg, #f8f9ff, #f0f4ff);
+  border-radius: 16px;
+  padding: 16px;
+  margin: 16px 0;
+  text-align: left;
+  border: 1px solid rgba(59, 130, 246, 0.15);
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.ws-header {
+  font-size: 13px;
+  font-weight: 700;
+  color: #3b82f6;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.message-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── Individual Message Card ── */
+.ws-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  animation: slideIn 0.3s ease-out;
+  position: relative;
+}
+
+/* ✅ SUCCESS message style — matches [ngClass]="'success'" */
+.ws-message.success {
+  background: rgba(40, 167, 69, 0.1);
+  border-left: 4px solid #28a745;
+}
+
+/* ❌ FAILURE message style — matches [ngClass]="'failure'" */
+.ws-message.failure {
+  background: rgba(220, 53, 69, 0.1);
+  border-left: 4px solid #dc3545;
+}
+
+.msg-icon {
+  font-size: 20px;
+  min-width: 26px;
+  margin-top: 2px;
+}
+
+.msg-content {
+  flex: 1;
+}
+
+.msg-text {
+  font-weight: 600;
+  font-size: 14px;
+  color: #222;
+  margin-bottom: 6px;
+}
+
+.msg-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  opacity: 0.85;
+  align-items: center;
+}
+
+.booking-id {
+  background: rgba(59, 130, 246, 0.12);
+  color: #3b82f6;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.amount {
+  color: #333;
+  font-weight: 600;
+}
+
+.timestamp {
+  color: #999;
+  margin-left: auto;
+}
+
+/* ── Status Badge ── */
+.status-badge {
+  align-self: center;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.badge-success {
+  background: #d4edda;
+  color: #155724;
+}
+
+.badge-failure {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* ── Waiting Placeholder ── */
+.ws-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #999;
+  font-style: italic;
+  padding: 20px;
+  font-size: 14px;
+}
+
+/* Animated pulse dot */
+.pulse-dot {
+  width: 10px;
+  height: 10px;
+  background: #3b82f6;
+  border-radius: 50%;
+  animation: pulse 1.2s infinite;
+  flex-shrink: 0;
+}
+
+/* ── Home Button ── */
 .home-btn {
-  padding: 10px 24px;
-  background: #28a745;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, #28a745, #20c997);
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: 12px;
   cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.3s;
+  width: 100%;
+  margin-top: 8px;
 }
 
-/* Animation */
+.home-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(40, 167, 69, 0.4);
+}
+
+/* ── Animations ── */
 @keyframes popup {
   from {
-    transform: scale(0.8);
+    transform: scale(0.8) translateY(20px);
     opacity: 0;
   }
   to {
-    transform: scale(1);
+    transform: scale(1) translateY(0);
     opacity: 1;
   }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1;   transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.85); }
+}
+
+.retry-btn {
+  padding: 14px 32px;
+  background: linear-gradient(135deg, #dc3545, #c82333);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.3s;
+  width: 100%;
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.retry-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(220, 53, 69, 0.4);
 }

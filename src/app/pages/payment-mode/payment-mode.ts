@@ -115,21 +115,63 @@ export class PaymentModeComponent
   }
 
   // 💳 Pay click
-  pay() {
+ 
+// pay() {
+//   clearInterval(this.intervalId);
 
-    clearInterval(this.intervalId);
+//   // ✅ SET BOOKING ID for WebSocket filtering 
+//   const bookingId = 'RMS-' + Date.now();
+//   sessionStorage.setItem('bookingId', bookingId);
+  
+//   console.log(`✅ Payment Success | Booking ID: ${bookingId}`);
+  
+//   // ✅ Keep bookingId, remove other session data
+//   sessionStorage.removeItem('selectedSeats');
+//   sessionStorage.removeItem('totalAmount');
+  
+//   alert(
+//     `✅ Payment Initiated!\n` +
+//     `Booking ID: ${bookingId}\n` +
+//     `Mode: ${this.selectedMode}\n` +
+//     `Seats: ${this.selectedSeats.map(s => s.label).join(', ')}\n` +
+//     `Amount: ₹${this.totalAmount}\n\n` +
+//     `⏳ Waiting for backend confirmation...`
+//   );
 
-    alert(
-      `✅ Payment Success
-Mode: ${this.selectedMode}
-Seats: ${this.selectedSeats
-        .map(s => s.label)
-        .join(', ')}
-Amount: ₹${this.totalAmount}`
+//   this.router.navigate(['/success']);
+// }
+
+async pay() {
+  clearInterval(this.intervalId);
+
+  // ✅ Generate and store bookingId BEFORE calling API
+  const bookingId = 'BK-' + Date.now();
+  sessionStorage.setItem('bookingId', bookingId);
+
+  try {
+    // ✅ Port 9091, matches your PaymentController exactly
+    const response = await fetch(
+      'http://localhost:9091/api/v1/payments/processPayment',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          bookingId: bookingId,
+          amount: this.totalAmount,      // < 1000 = SUCCESS, >= 1000 = FAILURE
+          paymentMode: this.selectedMode
+        })
+      }
     );
 
-    sessionStorage.clear();
+    const paymentData = await response.json();
+    console.log('💳 Payment Response:', paymentData);
 
-    this.router.navigate(['/success']);
+    // ✅ Navigate regardless — WebSocket will show real status on next page
+    this.router.navigate(['/payment-success']);
+
+  } catch (error) {
+    console.error('❌ Payment error:', error);
+    alert('❌ Cannot reach backend. Is Spring Boot running on port 9091?');
   }
+}
 }
